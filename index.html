@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090c10" />
+  <meta name="theme-color" content="#05070a" />
   <meta name="color-scheme" content="dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Tapak Sabana — Ep. 1: Sumpah di Kaki Lawu</title>
@@ -12,10 +12,15 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090c10'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%238f2d2d' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23e8edf2'/%3E%3C/svg%3E"
   />
+  <!-- Preload latar lobby (ganti .webp ke .jpg + type='image/jpeg' kalau belum diconvert) -->
+  <link rel="preload" as="image" href="./assets/lobby-bg.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 </head>
 <body>
   <canvas id="game-canvas" aria-hidden="true"></canvas>
@@ -24,15 +29,44 @@
   <!-- Prolog 3 lapis (Tap → HT Cold Open → Simulasi Rekaman Layar WA iPhone) -->
   <div id="intro-layer" class="intro-layer hidden"></div>
 
-  <!-- UI utama disederhanakan: hanya Title & Story -->
+  <!-- UI utama: Lobby (#title-screen) & Story (#story-screen) -->
   <main id="ui-layer">
-    <section id="title-screen" class="panel title-panel hidden">
-      <p class="eyebrow">TAPAK SABANA • EPISODE 1</p>
-      <h1 id="game-title">Sumpah di Kaki Lawu</h1>
-      <p id="game-subtitle" class="subtitle">Memuat data jalur Candi Cetho...</p>
-      <button id="start-btn" class="btn-primary" type="button" disabled>Mulai Pendakian</button>
-      <button id="replay-intro-btn" class="intro-link-btn" type="button">Putar Ulang Intro</button>
-      <p id="status-text" class="status">Menyiapkan Canvas 2D...</p>
+    <section id="title-screen" class="lobby-screen hidden" aria-labelledby="game-title">
+      <img
+        class="lobby-bg"
+        src="./assets/lobby-bg.webp"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="lobby-overlay" aria-hidden="true"></div>
+
+      <div class="lobby-content">
+        <header class="lobby-header">
+          <p class="lobby-eyebrow">TAPAK SABANA • EPISODE 1</p>
+          <h1 id="game-title" class="lobby-title">Sumpah di Kaki Lawu</h1>
+          <p id="game-subtitle" class="lobby-subtitle">Memuat data jalur Candi Cetho...</p>
+        </header>
+
+        <p class="lobby-warning-quote">
+          “Di Lawu, jangan mengeluh.<br />Jangan mengucap sumpah.”
+        </p>
+
+        <div class="lobby-menu-panel">
+          <button id="start-btn" class="lobby-btn btn-primary-horror" type="button" disabled>Mulai Pendakian</button>
+          <button id="replay-intro-btn" class="lobby-btn btn-secondary-horror" type="button">Putar Ulang Intro</button>
+        </div>
+
+        <footer class="lobby-footer">
+          <p id="status-text" class="lobby-status">Menyiapkan Canvas 2D...</p>
+          <p class="footer-meta">
+            <span>Jalur Candi Cetho, Karanganyar</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Canvas 2D</span>
+          </p>
+        </footer>
+      </div>
     </section>
 
     <section id="story-screen" class="panel story-panel hidden">
