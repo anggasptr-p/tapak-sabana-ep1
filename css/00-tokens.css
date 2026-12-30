@@ -1,0 +1,127 @@
+/* =========================================================
+   00-TOKENS.CSS — TAPAK SABANA EP. 1
+   Variabel, peta z-index, reset dasar, scrollbar, canvas & vignette
+   Tanpa backdrop-filter blur & tanpa SVG feTurbulence
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Palet warna */
+  --bg-malam: #090c10;
+  --bg-arang: #0c1014;
+  --kabut: #4e5e6d;
+  --kabut-terang: #8fa3b5;
+  --senter: #e8edf2;
+  --teks-redup: #b7c3cf;
+  --aksen-merah: #8f2d2d;
+  --aksen-merah-hover: #a83737;
+  --aksen-merah-teks: #d69d9d;
+  --aksen-biru-wahyu: #1e3a5f;
+  --hijau-siap: #73b082;
+  --err-teks: #e08282;
+
+  --panel-bg: rgba(12, 16, 20, 0.88);
+  --hud-bg: rgba(9, 12, 16, 0.72);
+  --border-halus: rgba(232, 237, 242, 0.16);
+  --border-kuat: rgba(232, 237, 242, 0.28);
+
+  /* Tipografi */
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-horror: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+
+  /* Peta Z-Index Layer */
+  --z-canvas: 0;
+  --z-vignette: 1;
+  --z-hud: 2;
+  --z-ui: 4;
+  --z-lobby: 5;
+  --z-drawer: 8;
+  --z-intro: 10;
+  --z-noscript: 20;
+
+  /* Safe area viewport mobile */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* === RESET DASAR === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--bg-malam);
+  color: var(--senter);
+  font-family: var(--font-ui);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--senter);
+  outline-offset: 2px;
+}
+
+/* === SCROLLBAR TIPIS === */
+.wa-body,
+.story-panel,
+.drawer-body {
+  scrollbar-width: thin;
+  scrollbar-color: #364552 transparent;
+}
+
+.wa-body::-webkit-scrollbar,
+.story-panel::-webkit-scrollbar,
+.drawer-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wa-body::-webkit-scrollbar-thumb,
+.story-panel::-webkit-scrollbar-thumb,
+.drawer-body::-webkit-scrollbar-thumb {
+  background: #364552;
+  border-radius: 999px;
+}
+
+/* === CANVAS 2D & VIGNETTE === */
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: var(--z-canvas);
+  touch-action: none;
+}
+
+.vignette-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vignette);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(9, 12, 16, 0) 42%,
+    rgba(6, 8, 11, 0.56) 100%
+  );
+}
