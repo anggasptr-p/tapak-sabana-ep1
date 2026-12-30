@@ -44,5 +44,45 @@
         }
       ]
     }
+    
   }
+"intro": {
+    "channel": "CH 04 • 142.850 MHz • CETHO",
+    "hook": "Di Lawu, jangan mengeluh. Jangan mengucap sumpah.",
+    "quotaLabel": "KUOTA: 6 / 6",
+    "chatTitle": "GRUP: TAPAK SABANA • 22:41 WIB",
+    "messages": [
+      {
+        "speakerId": "dimas",
+        "sender": "Bang Dimas",
+        "text": "Fix ya, kuota maksimal 6 orang. 2 eks-Mapala di depan sama belakang. Pantang misah dari barisan."
+      },
+      {
+        "speakerId": "nadia",
+        "sender": "Nadia",
+        "text": "Siap Bang, logistik & nesting udah aman di carrier."
+      },
+      {
+        "speakerId": "bagas",
+        "sender": "Bagas",
+        "text": "Siap. Senter kepala + baterai cadangan beres."
+      },
+      {
+        "speakerId": "fajar",
+        "sender": "Fajar",
+        "text": "Aman, tinggal tunggu titik kumpul basecamp Cetho."
+      },
+      {
+        "speakerId": "wahyu",
+        "sender": "Wahyu",
+        "text": "Bang, di atas nanti sinyalnya kenceng nggak? Buat upload story nih."
+      },
+      {
+        "speakerId": "rendra",
+        "sender": "Bang Rendra (Kamu)",
+        "text": "...Bawa jaket tebel sama sepatu jalur dulu, Yu."
+      }
+    ]
+  }
+
 }
