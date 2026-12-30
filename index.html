@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#090c10" />
   <meta name="color-scheme" content="dark" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Tapak Sabana: Sumpah di Kaki Lawu — Episode 1. Game horor psikologis 2.5D ringan berbasis HTML5 Canvas 2D." />
   <title>Tapak Sabana — Ep. 1: Sumpah di Kaki Lawu</title>
   <link
     rel="icon"
@@ -16,107 +15,20 @@
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-  <!-- Lapisan render utama Canvas 2D -->
   <canvas id="game-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-layer" aria-hidden="true"></div>
 
-  <!-- Vignette tipis statis (tanpa filter blur / SVG berat) -->
-  <div id="vignette-layer" class="vignette-layer" aria-hidden="true"></div>
-
-  <!-- HUD 2.5D FPV (disembunyikan dulu sampai renderer FPV & kontrol aktif) -->
-  <section id="hud-layer" class="hud-layer hidden" aria-label="Antarmuka Pendakian">
-    <div class="hud-top">
-      <div class="hud-badge">
-        <span id="hud-location">POS 2 - JALUR CETHO</span>
-      </div>
-
-      <div class="hud-top-right">
-        <div class="hud-badge hud-mental">
-          <span id="hud-mental-text">MENTAL: 0</span>
-          <span class="meter-track" aria-hidden="true">
-            <span id="hud-mental-fill" class="meter-fill"></span>
-          </span>
-        </div>
-
-        <div id="hud-jejak-badge" class="hud-badge hud-jejak hidden">
-          <span id="hud-jejak-text">JEJAK: 0 / 6</span>
-        </div>
-
-        <button
-          id="mute-btn"
-          class="hud-mini-btn"
-          type="button"
-          aria-label="Matikan atau nyalakan suara"
-          aria-pressed="false"
-        >SFX</button>
-      </div>
-    </div>
-
-    <div class="hud-bottom">
-      <div class="hud-spacer" aria-hidden="true"></div>
-
-      <button
-        id="walk-btn"
-        class="hud-walk-btn"
-        type="button"
-        aria-label="Tahan untuk berjalan maju"
-      >JALAN</button>
-
-      <div class="hud-actions">
-        <button id="ht-btn" class="hud-icon-btn" type="button" aria-label="Buka radio HT">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path
-              d="M9 3v4M8 7h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm2 4h4v3h-4Zm0 6h4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>HT</span>
-        </button>
-
-        <button id="absen-btn" class="hud-icon-btn" type="button" aria-label="Buka buku absen tim">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path
-              d="M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 12h6M9 16h4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>ABSEN</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Panel overlay ringan untuk isi HT / Buku Absen / Catatan -->
-  <div id="drawer-layer" class="drawer-layer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div class="drawer-card">
-      <div class="drawer-header">
-        <h2 id="drawer-title" class="drawer-title">INFO</h2>
-        <button id="drawer-close-btn" class="intro-skip-btn" type="button" aria-label="Tutup panel">Tutup</button>
-      </div>
-      <div id="drawer-body" class="drawer-body"></div>
-    </div>
-  </div>
-
-  <!-- Lapisan prolog 3 lapis & diegetic loader -->
+  <!-- Prolog 3 lapis (Tap → HT Cold Open → Simulasi Rekaman Layar WA iPhone) -->
   <div id="intro-layer" class="intro-layer hidden"></div>
 
-  <!-- Lapisan layar judul & dialog cerita -->
+  <!-- UI utama disederhanakan: hanya Title & Story -->
   <main id="ui-layer">
-    <section id="title-screen" class="panel hidden">
+    <section id="title-screen" class="panel title-panel hidden">
       <p class="eyebrow">TAPAK SABANA • EPISODE 1</p>
       <h1 id="game-title">Sumpah di Kaki Lawu</h1>
       <p id="game-subtitle" class="subtitle">Memuat data jalur Candi Cetho...</p>
       <button id="start-btn" class="btn-primary" type="button" disabled>Mulai Pendakian</button>
-      <div class="title-actions">
-        <button id="replay-intro-btn" class="intro-link-btn" type="button">Putar Ulang Intro</button>
-      </div>
+      <button id="replay-intro-btn" class="intro-link-btn" type="button">Putar Ulang Intro</button>
       <p id="status-text" class="status">Menyiapkan Canvas 2D...</p>
     </section>
 
@@ -133,7 +45,7 @@
 
   <noscript>
     <div class="noscript-box">
-      JavaScript dibutuhkan untuk menjalankan <strong>Tapak Sabana</strong>. Aktifkan JavaScript di browser kamu lalu muat ulang halaman.
+      Aktifkan JavaScript di browser kamu untuk memainkan <strong>Tapak Sabana</strong>.
     </div>
   </noscript>
 

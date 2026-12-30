@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Tapak Sabana: Sumpah di Kaki Lawu",
-    "subtitle": "Episode 1 — Edisi Web 2D (Uji Sistem & Alur Pembuka)",
-    "episode": "Ep.1 (Bab 1-10)",
-    "version": "0.1.0-setup"
+    "subtitle": "Episode 1 — Edisi Web 2.5D (Bab 1–10)",
+    "episode": "Ep.1 (Bab 1–10)",
+    "version": "1.0.0"
   },
   "initial_state": {
     "wahyu_ditolak": false,
@@ -12,77 +12,774 @@
     "pilihan_akhir": null
   },
   "characters": [
-    { "order": 1, "id": "dimas", "name": "Bang Dimas", "role": "Leader / Eks-Mapala" },
-    { "order": 2, "id": "nadia", "name": "Nadia", "role": "Peserta Lama" },
-    { "order": 3, "id": "bagas", "name": "Bagas", "role": "Peserta Lama" },
-    { "order": 4, "id": "fajar", "name": "Fajar", "role": "Peserta Lama" },
-    { "order": 5, "id": "wahyu", "name": "Wahyu", "role": "SMA Akhir (18 Thn)" },
-    { "order": 6, "id": "rendra", "name": "Bang Rendra", "role": "Sweeper / POV" }
-  ],
-  "start_node": "test_01",
-  "nodes": {
-    "test_01": {
-      "location": "Malam H-1 • Grup Koordinasi",
-      "speaker": "Bang Rendra (POV)",
-      "text": "Kuota maksimal 6 orang, 2 eks-Mapala di depan dan belakang. Kalau lo bisa baca teks ini dengan 6 siluet berderet di belakang, berarti markas perang kita udah hidup.",
-      "choices": [
-        {
-          "label": "Cek variabel tekanan mental (+10)",
-          "effects": { "tekanan_mental_delta": 10 },
-          "next": "test_02"
-        }
-      ]
+    {
+      "order": 1,
+      "id": "dimas",
+      "name": "Bang Dimas",
+      "role": "Leader / Eks-Mapala",
+      "color": "#53bdeb",
+      "initials": "BD"
     },
-    "test_02": {
-      "location": "Basecamp Cetho (1.470+ mdpl)",
-      "speaker": "Sistem",
-      "text": "Engine JSON → Canvas 2D lolos uji. Tahap berikutnya: isi naskah Bab 1–10 penuh, mini-puzzle tas Wahyu, dan counter 5 pasang tapak kaki.",
-      "choices": [
-        {
-          "label": "Kembali ke layar judul",
-          "next": null
-        }
-      ]
+    {
+      "order": 2,
+      "id": "nadia",
+      "name": "Nadia",
+      "role": "Peserta Lama / Logistik",
+      "color": "#e09f6d",
+      "initials": "ND"
+    },
+    {
+      "order": 3,
+      "id": "bagas",
+      "name": "Bagas",
+      "role": "Peserta Lama / Dokumentasi",
+      "color": "#a5b4fc",
+      "initials": "BG"
+    },
+    {
+      "order": 4,
+      "id": "fajar",
+      "name": "Fajar",
+      "role": "Peserta Lama / P3K",
+      "color": "#73b082",
+      "initials": "FJ"
+    },
+    {
+      "order": 5,
+      "id": "wahyu",
+      "name": "Wahyu",
+      "role": "SMA Akhir (18 Thn)",
+      "color": "#ef6c6c",
+      "initials": "WH"
+    },
+    {
+      "order": 6,
+      "id": "rendra",
+      "name": "Bang Rendra",
+      "role": "Sweeper / POV",
+      "color": "#00a884",
+      "initials": "RN"
     }
-    
-  }
-"intro": {
+  ],
+  "intro": {
     "channel": "CH 04 • 142.850 MHz • CETHO",
     "hook": "Di Lawu, jangan mengeluh. Jangan mengucap sumpah.",
     "quotaLabel": "KUOTA: 6 / 6",
-    "chatTitle": "GRUP: TAPAK SABANA • 22:41 WIB",
+    "chatTitle": "Tapak Sabana • Lawu",
+    "chatSubtitle": "Dimas, Nadia, Bagas, Fajar, Wahyu, Anda",
+    "dateLabel": "HARI INI",
+    "unreadCount": 3,
     "messages": [
       {
         "speakerId": "dimas",
         "sender": "Bang Dimas",
-        "text": "Fix ya, kuota maksimal 6 orang. 2 eks-Mapala di depan sama belakang. Pantang misah dari barisan."
+        "time": "22:36",
+        "typingMs": 700,
+        "delayMs": 350,
+        "text": "Fix ya. Kuota maksimal 6 orang, 2 eks-Mapala di depan sama belakang. Pantang misah dari barisan."
+      },
+      {
+        "speakerId": "dimas",
+        "sender": "Bang Dimas",
+        "time": "22:36",
+        "typingMs": 600,
+        "delayMs": 280,
+        "text": "Cetho lagi dingin banget minggu ini. Cek jaket, headlamp, sama sepatu jalur masing-masing sebelum tidur."
       },
       {
         "speakerId": "nadia",
         "sender": "Nadia",
-        "text": "Siap Bang, logistik & nesting udah aman di carrier."
+        "time": "22:37",
+        "typingMs": 650,
+        "delayMs": 320,
+        "text": "Siap Bang. Logistik hangat, nesting, sama gas cadangan udah aman di carrier."
       },
       {
         "speakerId": "bagas",
         "sender": "Bagas",
-        "text": "Siap. Senter kepala + baterai cadangan beres."
+        "time": "22:38",
+        "typingMs": 600,
+        "delayMs": 300,
+        "text": "Aman. Headlamp plus baterai cadangan udah gua pisahin di saku atas."
       },
       {
         "speakerId": "fajar",
         "sender": "Fajar",
-        "text": "Aman, tinggal tunggu titik kumpul basecamp Cetho."
+        "time": "22:38",
+        "typingMs": 650,
+        "delayMs": 300,
+        "text": "P3K dasar beres. Emergency blanket masih nambah satu lagi buat jaga-jaga."
       },
       {
         "speakerId": "wahyu",
         "sender": "Wahyu",
-        "text": "Bang, di atas nanti sinyalnya kenceng nggak? Buat upload story nih."
+        "time": "22:39",
+        "typingMs": 950,
+        "delayMs": 450,
+        "text": "eh bang sorry baru nongol 😅 di atas nanti sinyalnya kenceng ga? mau upload story soalnya",
+        "flag": true
+      },
+      {
+        "speakerId": "wahyu",
+        "sender": "Wahyu",
+        "time": "22:40",
+        "typingMs": 700,
+        "delayMs": 260,
+        "text": "jaket gua bawa parasut tipis aja cukup kan ya? sepatu jg pake kets biasa soalnya enteng",
+        "flag": true
       },
       {
         "speakerId": "rendra",
-        "sender": "Bang Rendra (Kamu)",
-        "text": "...Bawa jaket tebel sama sepatu jalur dulu, Yu."
+        "sender": "Kamu",
+        "time": "22:40",
+        "typingMs": 850,
+        "delayMs": 380,
+        "text": "Jangan nekat, Yu. Di atas nggak ada sinyal buat story, yang ada kabut sama hipotermia. Besok gua cek tas lo di basecamp."
+      },
+      {
+        "speakerId": "rendra",
+        "sender": "Kamu",
+        "time": "22:41",
+        "typingMs": 600,
+        "delayMs": 250,
+        "text": "Satu lagi buat semua: jaga mulut di jalur. Jangan ngeluh, jangan ngucap sumpah sembarangan."
+      },
+      {
+        "speakerId": "wahyu",
+        "sender": "Wahyu",
+        "time": "22:41",
+        "typingMs": 550,
+        "delayMs": 300,
+        "text": "siap bang aman 🤙 ketemu besok pagi"
+      },
+      {
+        "speakerId": "dimas",
+        "sender": "Bang Dimas",
+        "time": "22:41",
+        "typingMs": 600,
+        "delayMs": 350,
+        "text": "05:00 WIB kumpul Basecamp Cetho. Jangan ada yang telat."
       }
     ]
+  },
+  "start_node": "b1_01",
+  "nodes": {
+    "b1_01": {
+      "chapter": "Bab 1",
+      "location": "Bab 1 • Malam H-1 • Rumah Rendra",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Layar HP meredup setelah balasan terakhir Bang Dimas. Di pojok kamar, carrier hitamku sudah berdiri penuh. Sebagai sweeper—orang paling belakang—aku nggak boleh cuma ngandelin semangat.\n\nEmpat barang wajib masuk daftar periksa malam ini: HT di CH 04 (142.850 MHz), emergency blanket, P3K lapangan, dan catatan data medis tiap anggota.",
+      "choices": [
+        {
+          "label": "Uji ulang frekuensi HT & simpan catatan medis",
+          "effects": {
+            "tekanan_mental_delta": 0
+          },
+          "next": "b1_02"
+        },
+        {
+          "label": "Kirim pesan pribadi ke Wahyu soal jaket & sepatu",
+          "effects": {
+            "tekanan_mental_delta": 4
+          },
+          "next": "b1_02"
+        }
+      ]
+    },
+    "b1_02": {
+      "chapter": "Bab 1",
+      "location": "Bab 1 • Malam H-1 • Catatan Sweeper",
+      "speaker": "Bang Rendra (POV)",
+      "text": "HT berdesis pelan satu detik lalu hening. Aku menatap kembali lima nama lain di grup Tapak Sabana: Dimas di depan, Nadia, Bagas, Fajar di tengah, lalu anak SMA 18 tahun bernama Wahyu.\n\nAturan komunitas ini lahir bukan buat gaya-gayaan: kuota enam orang, minimal dua eks-Mapala. Yang paling depan menjaga arah. Yang paling belakang memastikan nggak ada satu pun yang tertinggal… atau ikut sesuatu yang seharusnya nggak naik.",
+      "choices": [
+        {
+          "label": "Berangkat menuju Basecamp Candi Cetho",
+          "effects": {
+            "tekanan_mental_delta": 0
+          },
+          "next": "b2_01"
+        }
+      ]
+    },
+    "b2_01": {
+      "chapter": "Bab 2",
+      "location": "Bab 2 • Basecamp Cetho (1.470+ mdpl)",
+      "speaker": "Bang Dimas",
+      "text": "Udara dini hari di halaman basecamp menusuk tulang, bau kayu basah campur kopi tubruk. Kabut tipis sudah merayap di atas parkiran motor.\n\n\"Semua lengkap, Ren. Kecuali satu—tuh anak baru udah nongol pakai senyum lebar. Coba lo screening barangnya dulu sebelum kita registrasi.\"",
+      "choices": [
+        {
+          "label": "Hampiri Wahyu & periksa isi tasnya",
+          "effects": {
+            "tekanan_mental_delta": 0
+          },
+          "next": "b2_02"
+        }
+      ]
+    },
+    "b2_02": {
+      "chapter": "Bab 2",
+      "location": "Bab 2 • Screening Perlengkapan",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Begitu resleting tas Wahyu dibuka, dadaku langsung dingin. Nggak ada jaket polar, cuma windbreaker biru tua tipis. Nggak ada headlamp cadangan. Di kakinya terpasang sepatu kets kota bersol nyaris rata.\n\n\"Aman kok, Bang,\" katanya enteng sambil betulin tali tas. \"Kata temen saya yang penting kuat nanjak aja. Lagian nanti sore udah turun kabut paling sebentar.\"\n\nBang Dimas menunggu di meja registrasi, matanya melempar keputusan ke arahku.",
+      "choices": [
+        {
+          "label": "Tolak tegas Wahyu ikut naik (Keselamatan di atas segalanya)",
+          "effects": {
+            "wahyu_ditolak": true,
+            "tekanan_mental_delta": 0,
+            "pilihan_akhir": "batal_basecamp"
+          },
+          "next": "b2_reject"
+        },
+        {
+          "label": "Izinkan ikut dengan syarat ketat: pinjam headlamp & posisi #5 tepat di depanku",
+          "effects": {
+            "tekanan_mental_delta": 8
+          },
+          "next": "b2_03"
+        },
+        {
+          "label": "Diam & serahkan penuh keputusan ke Bang Dimas",
+          "effects": {
+            "tekanan_mental_delta": 14
+          },
+          "next": "b2_03"
+        }
+      ]
+    },
+    "b2_reject": {
+      "chapter": "Bab 2",
+      "location": "Bab 2 • Meja Registrasi Cetho",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Aku menutup tas Wahyu pelan. \"Maaf, Yu. Kalau turun badai di Bulak Peperangan, sepatu ini nggak bakal nolong lo—dan gue nggak mau bawa orang pulang dalam keadaan kaku.\"\n\nWajah Wahyu berubah kecut, sempat mendebat sebentar lalu mengalah. Bang Dimas akhirnya sepakat menunda jadwal dan meninjau ulang kuota tim. Suasana parkiran mendadak canggung, tapi dinginnya pagi ini terasa jauh lebih masuk akal.",
+      "choices": [
+        {
+          "label": "Lihat hasil keputusan",
+          "effects": {},
+          "next": "ending_batal"
+        }
+      ]
+    },
+    "ending_batal": {
+      "chapter": "Early Ending",
+      "ending": true,
+      "ending_title": "Batal di Basecamp",
+      "location": "Early Ending • Basecamp Cetho",
+      "speaker": "Sistem",
+      "text": "EARLY ENDING — BATAL DI BASECAMP\n\nSemua anggota pulang dalam keadaan utuh. Nggak ada supata yang terucap di atas sana, nggak ada nama yang hilang di buku registrasi.\n\nTapi malam itu, sebelum sinyal benar-benar kembali normal di kota, layar HT di dalam tasmu sempat berkedip hijau sekali—hanya sekali—di saluran 142.850 MHz.\n\n[Tekanan Mental: Rendah • Wahyu Ditolak: Ya]",
+      "choices": [
+        {
+          "label": "Kembali ke Layar Judul",
+          "effects": {},
+          "next": null
+        }
+      ]
+    },
+    "b2_03": {
+      "chapter": "Bab 2",
+      "location": "Bab 2 • Gerbang Registrasi Cetho",
+      "speaker": "Bang Dimas",
+      "text": "Nama enam orang akhirnya tercatat di buku pos: Dimas, Nadia, Bagas, Fajar, Wahyu, Rendra. Kuota penuh.\n\n\"Inget formasi,\" kata Bang Dimas sambil mengencangkan tali dada carrier. \"Aku di #1, Nadia #2, Bagas #3, Fajar #4. Wahyu di #5 biar nggak keluar pandangan. Rendra tutup belakang di #6.\"\n\nAku menatap punggung berjaket biru tua Wahyu. Selama dia tetap satu-dua langkah di depanku, aku pikir semuanya bisa dikontrol.",
+      "choices": [
+        {
+          "label": "Mulai pendakian melewati Candi Cetho",
+          "effects": {},
+          "next": "b3_01"
+        }
+      ]
+    },
+    "b3_01": {
+      "chapter": "Bab 3",
+      "location": "Bab 3 • Pelataran Candi Cetho",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Langkah pertama melewati susunan batu andesit Candi Cetho selalu terasa beda. Wangi kemenyan tipis mengambang bersama udara lembap, memotong sisa suara kendaraan dari bawah.\n\nNadia dan Bagas mengecilkan suara obrolan secara refleks. Hanya langkah sepatu Wahyu yang terdengar sedikit tergesa di antara batu basah.",
+      "choices": [
+        {
+          "label": "Lanjutkan ke gerbang hutan cemara",
+          "effects": {},
+          "next": "b3_02"
+        }
+      ]
+    },
+    "b3_02": {
+      "chapter": "Bab 3",
+      "location": "Bab 3 • Batas Hutan & Candi",
+      "speaker": "Wahyu",
+      "text": "Begitu masuk jalur tanah merah pertama, Wahyu menoleh setengah badan sambil nyengir tipis.\n\n\"Serius nih Bang nggak boleh ngomong aneh-aneh? Kayak mistis banget. Padahal rame juga jalur Cetho di medsos.\"\n\nDi depan, Bang Dimas nggak berhenti melangkah, tapi bahunya sedikit menegang.",
+      "choices": [
+        {
+          "label": "Tegur pelan tapi tegas: hormati tempat orang",
+          "effects": {
+            "tekanan_mental_delta": 2
+          },
+          "next": "b3_03"
+        },
+        {
+          "label": "Ajak semua berhenti 15 detik buat doa bersama",
+          "effects": {
+            "tekanan_mental_delta": 0
+          },
+          "next": "b3_03"
+        },
+        {
+          "label": "Diamkan saja biar cepat lewat",
+          "effects": {
+            "tekanan_mental_delta": 6
+          },
+          "next": "b3_03"
+        }
+      ]
+    },
+    "b3_03": {
+      "chapter": "Bab 3",
+      "location": "Bab 3 • Pintu Masuk Jalur",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Papan penunjuk jalur menghilang di belakang punggungku. Di depan, lima siluet mulai bergerak dalam satu garis lurus menembus rimbun cemara. Dari sini, suara kota resmi putus.",
+      "choices": [
+        {
+          "label": "Menanjak menuju Pos 1",
+          "effects": {},
+          "next": "b4_01"
+        }
+      ]
+    },
+    "b4_01": {
+      "chapter": "Bab 4",
+      "location": "Bab 4 • Pos 1 • Mbah Branti",
+      "speaker": "Nadia",
+      "text": "Jalur menuju Pos 1 menanjak konsisten. Lumut hijau menutup batang pohon tua di kiri-kanan. Kabut datang lebih cepat dari prakiraan cuaca tadi pagi.\n\n\"Dim, napas anak belakang udah mulai putus-putus tuh,\" bisik Nadia pelan saat berhenti sebentar meneguk air.",
+      "choices": [
+        {
+          "label": "Periksa kondisi napas & minum Wahyu",
+          "effects": {},
+          "next": "b4_02"
+        }
+      ]
+    },
+    "b4_02": {
+      "chapter": "Bab 4",
+      "location": "Bab 4 • Selepas Pos 1",
+      "speaker": "Wahyu",
+      "text": "Sepatu kets Wahyu dua kali nyaris tergelincir di tanah liat. Dia menggerutu lirih—cukup keras untuk terdengar olehku di urutan keenam.\n\n\"Gila, nggak nyampe-nyampe ya. Di video cuma kelihatan deket banget, ternyata capek anjing.\"\n\nUdara di antara batang cemara seperti langsung berhenti bergerak satu detik.",
+      "choices": [
+        {
+          "label": "Tenangkan napasnya & atur ulang ritme langkah",
+          "effects": {
+            "tekanan_mental_delta": 3
+          },
+          "next": "b5_01"
+        },
+        {
+          "label": "Peringatkan keras supaya berhenti mengeluh (ngresula)",
+          "effects": {
+            "tekanan_mental_delta": 7
+          },
+          "next": "b5_01"
+        },
+        {
+          "label": "Minta Bang Dimas jeda 5 menit tanpa banyak bicara",
+          "effects": {
+            "tekanan_mental_delta": 4
+          },
+          "next": "b5_01"
+        }
+      ]
+    },
+    "b5_01": {
+      "chapter": "Bab 5",
+      "location": "Bab 5 • Pos 2 • Jalur Cetho",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Jam tangan menunjukkan 17:52, tapi kanopi cemara menelan sisa cahaya sore sampai rasanya sudah tengah malam. Senter mulai dinyalakan satu per satu.\n\nDi depanku, lima punggung tenggelam sebagian ke dalam kabut biru kelabu. Punggung jaket biru tua Wahyu adalah satu-satunya warna yang masih jelas terpotong sorot senterku.",
+      "choices": [
+        {
+          "label": "Teruskan menanjak di tengah kabut malam",
+          "effects": {},
+          "next": "b5_02"
+        }
+      ]
+    },
+    "b5_02": {
+      "chapter": "Bab 5",
+      "location": "Bab 5 • Pos 2 • Sinyal Mati",
+      "speaker": "Bagas",
+      "text": "Bagas menoleh sedikit sambil menggoyang layar ponselnya. \"Baterai gua aneh banget, Ren. Tadi di Pos 1 masih 62 persen, sekarang drop ke 14. Padahal mode pesawat.\"\n\nDi saat bersamaan, Fajar membenarkan tali tasnya. \"Suhu turun cepet banget. Jangan berhenti kelamaan.\"",
+      "choices": [
+        {
+          "label": "Suruh semua matikan HP & hemat daya headlamp",
+          "effects": {
+            "tekanan_mental_delta": 3
+          },
+          "next": "b5_03"
+        },
+        {
+          "label": "Cek jarak rapat antaranggota lewat senter",
+          "effects": {
+            "tekanan_mental_delta": 6
+          },
+          "next": "b5_03"
+        }
+      ]
+    },
+    "b5_03": {
+      "chapter": "Bab 5",
+      "location": "Bab 5 • Menuju Pos 3",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Satu hal kecil mulai mengusik kepalaku: di jalur tanah becek yang kami injak, bau tanah basah bercampur aroma tanah terbakar—seperti abu dingin yang lama disiram gerimis. Padahal nggak ada satu pun perapian di dekat sini.",
+      "choices": [
+        {
+          "label": "Naik ke area Pos 3 (Cemoro Dowo)",
+          "effects": {},
+          "next": "b6_01"
+        }
+      ]
+    },
+    "b6_01": {
+      "chapter": "Bab 6",
+      "location": "Bab 6 • Pos 3 • Cemoro Dowo",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Jalur menyempit diapit akar hitam yang mencuat seperti jari. Tepat di samping batu gelap di pinggir jalan, sorot senterku menangkap sesuatu yang masih terlalu rapi untuk disebut sampah: sesaji cok bakal.\n\nDaun pisang terlipat, kembang warna pudar, sebatang rokok kretek belum terbakar, dan telur mentah. Masih segar.",
+      "choices": [
+        {
+          "label": "Perhatikan langkah Wahyu di depan",
+          "effects": {},
+          "next": "b6_02"
+        }
+      ]
+    },
+    "b6_02": {
+      "chapter": "Bab 6",
+      "location": "Bab 6 • Batu Hitam & Cok Bakal",
+      "speaker": "Wahyu",
+      "text": "Ujung sepatu Wahyu nyaris menyenggol bungkusan itu. Dia tertawa pendek—tawa gugup yang terdengar terlalu nyaring di hutan sunyi.\n\n\"Hah, kirain apaan. Sampah sesaji gini masih aja ditaruh di jalur?\"",
+      "choices": [
+        {
+          "label": "Tarik bahu Wahyu menjauh & perintahkan semua melintas dengan sopan",
+          "effects": {
+            "tekanan_mental_delta": 5
+          },
+          "next": "b6_03"
+        },
+        {
+          "label": "Rapikan pinggir daun tanpa menyentuh isinya & gumamkan permisi",
+          "effects": {
+            "tekanan_mental_delta": 8
+          },
+          "next": "b6_03"
+        },
+        {
+          "label": "Abaikan & suruh tim cepat lanjut naik",
+          "effects": {
+            "tekanan_mental_delta": 18
+          },
+          "next": "b6_03"
+        }
+      ]
+    },
+    "b6_03": {
+      "chapter": "Bab 6",
+      "location": "Bab 6 • Punggungan Gelap",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Kami meninggalkan batu hitam itu di belakang. Anehnya, begitu jaraknya lewat sepuluh langkah, angin dingin nggak lagi meniup dari depan jalur—melainkan terasa mengembus tepat di tengkukku.",
+      "choices": [
+        {
+          "label": "Masuk ke zona kabut tebal Pos 4",
+          "effects": {},
+          "next": "b7_01"
+        }
+      ]
+    },
+    "b7_01": {
+      "chapter": "Bab 7",
+      "location": "Bab 7 • Pos 4 • Pengikik",
+      "speaker": "HT (CH 04 • 142.850 MHz)",
+      "text": "Jarak pandang jatuh drastis. Ujung sorot senterku hanya tembus sampai punggung Fajar di urutan #4—Bang Dimas di depan sudah lenyap menjadi titik buram.\n\nTiba-tiba HT di tali dadaku berbunyi sendiri tanpa tombol ditekan.\n\n\"Ksshhh... ksshh...\"",
+      "choices": [
+        {
+          "label": "Panggil Bang Dimas lewat HT untuk rapat formasi",
+          "effects": {
+            "tekanan_mental_delta": 6
+          },
+          "next": "b7_02"
+        },
+        {
+          "label": "Biarkan HT diam, langsung panggil Nadia dengan suara asli",
+          "effects": {
+            "tekanan_mental_delta": 10
+          },
+          "next": "b7_02"
+        }
+      ]
+    },
+    "b7_02": {
+      "chapter": "Bab 7",
+      "location": "Bab 7 • Pos 4 • Suara di Belakang",
+      "speaker": "Nadia",
+      "text": "Dari depan, suara Nadia terdengar gemetar tipis. \"Ren… tadi lo manggil nama gua nggak? Kok kayak ada suara dari belakang Wahyu.\"\n\nAku menelan ludah. Sepanjang lima belas menit terakhir, aku nggak pernah membuka mulut.",
+      "choices": [
+        {
+          "label": "Jawab tegas: fokus ke depan, jangan noleh ke belakang",
+          "effects": {
+            "tekanan_mental_delta": 6
+          },
+          "next": "b7_03"
+        },
+        {
+          "label": "Tepuk bahu Wahyu & tanya apakah dia dengar juga",
+          "effects": {
+            "tekanan_mental_delta": 11
+          },
+          "next": "b7_03"
+        }
+      ]
+    },
+    "b7_03": {
+      "chapter": "Bab 7",
+      "location": "Bab 7 • Batas Hutan & Sabana",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Kalau tadi aku sempat menyentuh atau memanggil Wahyu, jawabannya baru turun tiga detik kemudian—datar, pendek, seakan suara itu melewati ruangan kosong. Aku nggak punya waktu memikirkannya. Deru angin terbuka sudah meraung di depan kami.",
+      "choices": [
+        {
+          "label": "Keluar dari hutan menuju Bulak Peperangan",
+          "effects": {},
+          "next": "b8_01"
+        }
+      ]
+    },
+    "b8_01": {
+      "chapter": "Bab 8",
+      "location": "Bab 8 • Pos 5 • Bulak Peperangan",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Pohon cemara mendadak putus. Kami berdiri di tepi hamparan sabana terbuka—Bulak Peperangan.\n\nNggak ada tempat berlindung selain rumput tinggi yang tertekuk rata dihantam angin. Gerimis es tipis datang dari sisi samping, menyengat pipi seperti jarum.",
+      "choices": [
+        {
+          "label": "Minta semua merapatkan barisan di balik kontur tanah",
+          "effects": {},
+          "next": "b8_02"
+        }
+      ]
+    },
+    "b8_02": {
+      "chapter": "Bab 8",
+      "location": "Bab 8 • Badai Sabana",
+      "speaker": "Fajar",
+      "text": "\"Dim! Wahyu oleng!\" teriak Fajar melawan suara angin.\n\nDi depanku, jaket biru tua Wahyu basah dan berkibar liar. Tangannya telanjang tanpa sarung tangan, bibirnya bergetar hebat sampai giginya beradu. Langkahnya patah dua kali di tanah lumpur.",
+      "choices": [
+        {
+          "label": "Keluarkan emergency blanket & bungkus bahu Wahyu",
+          "effects": {
+            "tekanan_mental_delta": 8
+          },
+          "next": "b8_03"
+        },
+        {
+          "label": "Kunci posisi bahu ke bahu & dorong maju ke titik terlindung",
+          "effects": {
+            "tekanan_mental_delta": 12
+          },
+          "next": "b8_03"
+        }
+      ]
+    },
+    "b8_03": {
+      "chapter": "Bab 8",
+      "location": "Bab 8 • Puncak Kepanikan",
+      "speaker": "Nadia",
+      "text": "Lampu kepala Bagas berkedip mati lalu menyala redup. Nadia nyaris terduduk di lumpur sambil menahan tangis. Suara angin di atas sabana itu seperti ratusan orang berlari di balik tirai kabut.\n\nDi saat paling genting itu, tak seorang pun lagi terdengar bicara seperti pendaki biasa.",
+      "choices": [
+        {
+          "label": "Bertahan di tengah badai",
+          "effects": {},
+          "next": "b9_01"
+        }
+      ]
+    },
+    "b9_01": {
+      "chapter": "Bab 9",
+      "location": "Bab 9 • Bulak Peperangan • Supata",
+      "speaker": "Bang Dimas",
+      "text": "Tepat ketika badai berada di puncaknya, Bang Dimas menancapkan kedua tangannya ke tanah, memandang satu per satu wajah di dalam cahaya putih senter yang bergetar.\n\n\"Dengerin semua! Jangan ada yang lepas! Apa pun yang terjadi malam ini… kita naik berenam, turun harus utuh berenam!\"",
+      "choices": [
+        {
+          "label": "Dengarkan sahutan tim",
+          "effects": {},
+          "next": "b9_02"
+        }
+      ]
+    },
+    "b9_02": {
+      "chapter": "Bab 9",
+      "location": "Bab 9 • Sumpah Terucap",
+      "speaker": "Tim Tapak Sabana",
+      "text": "Nadia, Bagas, dan Fajar menyahut serentak dengan suara pecah. \"Utuh berenam!\"\n\nLalu dari urutan #5, suara serak yang dingin ikut menutup kalimat itu paling terakhir—terlalu tenang di tengah terpaan angin: \"…Utuh berenam.\"\n\nSebagai eks-Mapala, bulu kudukku langsung berdiri. Di Lawu, kalimat itu bukan sekadar motivasi. Itu supata.",
+      "choices": [
+        {
+          "label": "Teriak menghentikan & coba ralat sumpah itu",
+          "effects": {
+            "tekanan_mental_delta": 12
+          },
+          "next": "b9_03"
+        },
+        {
+          "label": "Ikut mengucap dalam hati supaya tim kembali tenang",
+          "effects": {
+            "tekanan_mental_delta": 16
+          },
+          "next": "b9_03"
+        },
+        {
+          "label": "Diam & simpan peringatan itu sendiri",
+          "effects": {
+            "tekanan_mental_delta": 10
+          },
+          "next": "b9_03"
+        }
+      ]
+    },
+    "b9_03": {
+      "chapter": "Bab 9",
+      "location": "Bab 9 • Hening yang Janggal",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Tiga detik setelah kalimat itu selesai, badai di atas Bulak Peperangan berhenti total. Nggak mereda perlahan—benar-benar terpotong seperti tombol dimatikan.\n\nKabut di atas kepala masih melayang tanpa gerak. Tim menarik napas lega dan langsung bangkit meneruskan langkah.\n\nHanya aku yang merasa ada sesuatu yang baru saja mengangguk di belakang kami.",
+      "choices": [
+        {
+          "label": "Tutup barisan kembali sebagai Sweeper",
+          "effects": {},
+          "next": "b10_01"
+        }
+      ]
+    },
+    "b10_01": {
+      "chapter": "Bab 10",
+      "location": "Bab 10 • Anomali Sweeper",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Kami kembali berjalan dalam satu garis lurus melewati jalur lumpur basah selepas Bulak Peperangan. Di depan mataku masih tampak lima punggung lengkap: Dimas, Nadia, Bagas, Fajar… dan jaket biru tua Wahyu paling dekat.\n\nTapi irama suara langkahnya aneh. Nggak ada lagi bunyi sol basah menghantam tanah. Bahu Wahyu juga nggak naik-turun mengikuti napas.",
+      "choices": [
+        {
+          "label": "Turunkan sorot senter ke jalur lumpur di depan kakiku",
+          "effects": {},
+          "next": "b10_02"
+        }
+      ]
+    },
+    "b10_02": {
+      "chapter": "Bab 10",
+      "location": "Bab 10 • Cek Jejak Lumpur (1/2)",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Senter putih memotong kabut rendah, menerangi permukaan lumpur hitam yang mengilap.\n\nSatu per satu aku mulai menghitung cetakan sol sepatu yang tertinggal:\n• Pasang #1: Sol lebar dalam — Bang Dimas.\n• Pasang #2: Ukuran paling kecil — Nadia.\n• Pasang #3: Tumit agak terseret — Bagas.",
+      "choices": [
+        {
+          "label": "Geser senter lebih dekat untuk hitung sisanya",
+          "effects": {
+            "tekanan_mental_delta": 8
+          },
+          "next": "b10_03"
+        }
+      ]
+    },
+    "b10_03": {
+      "chapter": "Bab 10",
+      "location": "Bab 10 • Cek Jejak Lumpur (2/2)",
+      "speaker": "Bang Rendra (POV)",
+      "text": "• Pasang #4: Sol miring kiri — Fajar.\n• Pasang #5: Cetakan paling baru… tepat di bawah sepatuku sendiri.\n\nAku mengarahkan ulang senter bolak-balik di antara lumpur licin di antara posisi Fajar dan kakiku. Kosong. Nggak ada cetakan sepatu kets rata milik Wahyu.\n\nLima punggung di depan. Aku di belakang. Enam orang. Tapi di lumpur basah ini hanya ada LIMA pasang jejak kaki.",
+      "choices": [
+        {
+          "label": "Catat anomali 5 / 6 di kepala & angkat pandangan",
+          "effects": {
+            "jejak_ke_6_tercatat": true,
+            "tekanan_mental_delta": 14
+          },
+          "next": "b10_04"
+        }
+      ]
+    },
+    "b10_04": {
+      "chapter": "Bab 10",
+      "location": "Bab 10 • CH 04 • 142.850 MHz",
+      "speaker": "HT (Transmisi Tidak Dikenal)",
+      "text": "Tepat saat leherku tegak menatap punggung jaket biru tua itu, HT di bahuku menyala hijau pekat.\n\nBukan suara Bang Dimas. Di balik desis statis tipis, terdengar bisikan Jawa rendah—sedekat napas di daun telinga:\n\n\"Siji, loro, telu, papat, lima… enem. Janji wis katulis.\"",
+      "choices": [
+        {
+          "label": "Ambil keputusan terakhir sebagai Sweeper",
+          "effects": {
+            "tekanan_mental_delta": 6
+          },
+          "next": "b10_05"
+        }
+      ]
+    },
+    "b10_05": {
+      "chapter": "Bab 10",
+      "location": "Bab 10 • Klimaks Episode 1",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Jantungku menghantam dada. Di depan, empat punggung paling jauh terus melangkah tenang seolah nggak mendengar apa pun. Sosok #5 tepat di depanku berhenti setengah detik—lalu ikut melangkah lagi tanpa bunyi.\n\nSumpah sudah terucap. Hitungan sudah ditulis. Apa yang bakal lo lakuin sekarang?",
+      "choices": [
+        {
+          "label": "Tekan HT & lapor ke Bang Dimas bahwa jejak cuma lima",
+          "effects": {
+            "pilihan_akhir": "konfirmasi_dimas"
+          },
+          "next": "ending_konfirmasi"
+        },
+        {
+          "label": "Matikan HT, diam, & tetap jaga jarak di belakang jaket biru tua",
+          "effects": {
+            "pilihan_akhir": "diam_awasi"
+          },
+          "next": "ending_diam"
+        },
+        {
+          "label": "Sorot senter langsung ke tengkuk sosok #5 & panggil nama Wahyu",
+          "effects": {
+            "pilihan_akhir": "sorot_wahyu"
+          },
+          "next": "ending_sorot"
+        }
+      ]
+    },
+    "ending_konfirmasi": {
+      "chapter": "Ending Ep. 1",
+      "ending": true,
+      "ending_title": "Hitungan dari Ujung Depan",
+      "location": "Akhir Episode 1 • Hitungan dari Ujung Depan",
+      "speaker": "Bang Dimas (HT)",
+      "text": "Aku menekan tombol PTT dengan jari dingin. \"Dim… cek formasi. Di lumpur cuma lima pasang.\"\n\nHening lama di balik desis statis. Lalu suara Bang Dimas turun terlalu pelan:\n\n\"Jangan ngaco, Ren. Gua hitung terus dari Bulak Peperangan… orang di belakang gua lengkap. Dan… siapa yang tadi jalan tepat di depan lo?\"\n\n— BERSAMBUNG KE EPISODE 2 —",
+      "choices": [
+        {
+          "label": "Kembali ke Layar Judul",
+          "effects": {},
+          "next": null
+        }
+      ]
+    },
+    "ending_diam": {
+      "chapter": "Ending Ep. 1",
+      "ending": true,
+      "ending_title": "Jaket yang Kering",
+      "location": "Akhir Episode 1 • Jaket yang Kering",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Aku memutar tombol HT sampai mati. Panik di tengah malam hanya akan membuat empat orang di depan hancur.\n\nDengan langkah tertahan, aku terus mengikuti punggung berjaket biru tua di depanku. Sampai sorot senterku naik sedikit mengenai pundaknya—dan napasku membeku.\n\nDi tengah kabut basah pasca badai ini, jaket itu sepenuhnya kering.\n\n— BERSAMBUNG KE EPISODE 2 —",
+      "choices": [
+        {
+          "label": "Kembali ke Layar Judul",
+          "effects": {},
+          "next": null
+        }
+      ]
+    },
+    "ending_sorot": {
+      "chapter": "Ending Ep. 1",
+      "ending": true,
+      "ending_title": "Yang Menoleh",
+      "location": "Akhir Episode 1 • Yang Menoleh",
+      "speaker": "Bang Rendra (POV)",
+      "text": "\"Wahyu! Berhenti!\"\n\nSorot senterku menghantam tepat di tengkuk sosok #5. Empat bayangan di depannya terus berjalan ditelan kabut, nggak satu pun mendengar suaraku.\n\nSosok berjaket biru tua itu berhenti total. Nggak ada uap napas keluar dari samping pipinya. Pelan sekali… bahu kanannya mulai memutar ke arahku.\n\n— BERSAMBUNG KE EPISODE 2 —",
+      "choices": [
+        {
+          "label": "Kembali ke Layar Judul",
+          "effects": {},
+          "next": null
+        }
+      ]
+    }
   }
-
 }
