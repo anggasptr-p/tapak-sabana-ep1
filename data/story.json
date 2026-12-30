@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "Tapak Sabana: Sumpah di Kaki Lawu",
+    "subtitle": "Episode 1 — Edisi Web 2D (Uji Sistem & Alur Pembuka)",
+    "episode": "Ep.1 (Bab 1-10)",
+    "version": "0.1.0-setup"
+  },
+  "initial_state": {
+    "wahyu_ditolak": false,
+    "tekanan_mental_tim": 0,
+    "jejak_ke_6_tercatat": false,
+    "pilihan_akhir": null
+  },
+  "characters": [
+    { "order": 1, "id": "dimas", "name": "Bang Dimas", "role": "Leader / Eks-Mapala" },
+    { "order": 2, "id": "nadia", "name": "Nadia", "role": "Peserta Lama" },
+    { "order": 3, "id": "bagas", "name": "Bagas", "role": "Peserta Lama" },
+    { "order": 4, "id": "fajar", "name": "Fajar", "role": "Peserta Lama" },
+    { "order": 5, "id": "wahyu", "name": "Wahyu", "role": "SMA Akhir (18 Thn)" },
+    { "order": 6, "id": "rendra", "name": "Bang Rendra", "role": "Sweeper / POV" }
+  ],
+  "start_node": "test_01",
+  "nodes": {
+    "test_01": {
+      "location": "Malam H-1 • Grup Koordinasi",
+      "speaker": "Bang Rendra (POV)",
+      "text": "Kuota maksimal 6 orang, 2 eks-Mapala di depan dan belakang. Kalau lo bisa baca teks ini dengan 6 siluet berderet di belakang, berarti markas perang kita udah hidup.",
+      "choices": [
+        {
+          "label": "Cek variabel tekanan mental (+10)",
+          "effects": { "tekanan_mental_delta": 10 },
+          "next": "test_02"
+        }
+      ]
+    },
+    "test_02": {
+      "location": "Basecamp Cetho (1.470+ mdpl)",
+      "speaker": "Sistem",
+      "text": "Engine JSON → Canvas 2D lolos uji. Tahap berikutnya: isi naskah Bab 1–10 penuh, mini-puzzle tas Wahyu, dan counter 5 pasang tapak kaki.",
+      "choices": [
+        {
+          "label": "Kembali ke layar judul",
+          "next": null
+        }
+      ]
+    }
+  }
+}
