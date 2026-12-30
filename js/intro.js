@@ -11,6 +11,26 @@ import {
 
 const INTRO_SEEN_KEY = "ts_intro_seen";
 
+// Pusat pengaturan tempo (ubah angka di sini kalau mau lebih santai/cepat)
+const HOOK_TIMING = {
+  charMs: 62,        // jeda per huruf kalimat hook Lawu
+  commaPauseMs: 300, // napas pendek habis koma
+  dotPauseMs: 550,   // napas dingin habis titik
+  holdHookMs: 2400,  // waktu baca diam setelah kalimat selesai
+  holdBrandMs: 2200, // waktu tahan judul TAPAK SABANA + siluet 5 orang
+};
+
+const CHAT_TIMING = {
+  firstBubbleExtraMs: 550, // waktu adaptasi mata dari layar gelap ke UI WA
+  baseReadMs: 1150,        // jeda baca dasar tiap bubble
+  msPerChar: 46,           // tambahan ~46ms per huruf biar kalimat panjang aman kebaca
+  minReadMs: 2400,         // batas bawah jeda antar bubble pendek
+  maxReadMs: 6200,         // batas atas biar bubble panjang gak kelamaan bengong
+  minTypingMs: 950,        // indikator "mengetik..." minimal
+  maxTypingMs: 1650,       // indikator "mengetik..." maksimal
+  endBeatMs: 900,          // napas singkat di pesan terakhir sebelum tombol siap
+};
+
 const FALLBACK_INTRO = {
   channel: "CH 04 • 142.850 MHz • CETHO",
   hook: "Di Lawu, jangan mengeluh. Jangan mengucap sumpah.",
@@ -24,16 +44,16 @@ const FALLBACK_INTRO = {
       speakerId: "dimas",
       sender: "Bang Dimas",
       time: "22:36",
-      typingMs: 650,
-      delayMs: 320,
+      typingMs: 1000,
+      delayMs: 0,
       text: "Fix ya. Kuota maksimal 6 orang, 2 eks-Mapala di depan sama belakang. Pantang misah.",
     },
     {
       speakerId: "wahyu",
       sender: "Wahyu",
       time: "22:39",
-      typingMs: 850,
-      delayMs: 420,
+      typingMs: 1150,
+      delayMs: 3600,
       text: "di atas sinyalnya kenceng ga bang? mau upload story nih",
       flag: true,
     },
@@ -41,8 +61,8 @@ const FALLBACK_INTRO = {
       speakerId: "rendra",
       sender: "Kamu",
       time: "22:40",
-      typingMs: 750,
-      delayMs: 320,
+      typingMs: 1100,
+      delayMs: 2600,
       text: "Bawa jaket tebel sama sepatu jalur dulu, Yu. Besok gua cek tas lo di basecamp.",
     },
   ],
@@ -134,13 +154,34 @@ function makeIosStatusBar(timeText) {
   return bar;
 }
 
+// Pecah 2 kalimat jadi 2 baris rapi di layar potret
+function formatHookLines(text) {
+  return String(text || "").replace(/\.\s+/g, ".\n");
+}
+
+// Hitung waktu baca realistis dari pesan yang BARU tampil (kebal dari delayMs kekecilan di story.json)
+function hitungDurasiBaca(msg, isFirstBubble) {
+  if (!msg) return 0;
+  const extra = isFirstBubble ? CHAT_TIMING.firstBubbleExtraMs : 0;
+  if (typeof msg.readMs === "number" && msg.readMs > 0) {
+    return msg.readMs + extra;
+  }
+  const len = (msg.text || "").trim().length;
+  const estimasi = CHAT_TIMING.baseReadMs + len * CHAT_TIMING.msPerChar;
+  const clamped = Math.min(
+    CHAT_TIMING.maxReadMs,
+    Math.max(CHAT_TIMING.minReadMs, estimasi)
+  );
+  return clamped + extra;
+}
+
 export function runIntro({ container, loader, onComplete }) {
   const timers = new Set();
   let disposed = false;
   let stage = 0; // 0: audio trigger | 1: HT cold open | 2: iPhone WA screen-rec
   let lastSnap = loader.getSnapshot();
   let introData = { ...FALLBACK_INTRO };
-  let speedMultiplier = 1; // 1 = normal rekaman layar | 0.35 = cepat
+  let speedMultiplier = 1; // 1 = normal santai kebaca | 0.4 = 2.5x cepat
   let playedReadyTick = false;
 
   const later = (fn, ms) => {
@@ -171,7 +212,7 @@ export function runIntro({ container, loader, onComplete }) {
     container.classList.add("intro-fade-out");
     setTimeout(() => {
       container.classList.add("hidden");
-      container.classList.remove("intro-fade-out");
+      container.classList.remove("intro-fade-out", "is-stage-ht", "is-stage-wa");
       container.replaceChildren();
       onComplete(snap || lastSnap);
     }, 240);
@@ -235,7 +276,7 @@ export function runIntro({ container, loader, onComplete }) {
   // === LAPIS 0: Trigger Audio Simpel ===
   function showStage0() {
     stage = 0;
-    container.classList.remove("hidden");
+    container.classList.remove("hidden", "is-stage-ht", "is-stage-wa");
     container.replaceChildren();
 
     const wrap = el("div", "intro-stage intro-tap");
@@ -268,10 +309,12 @@ export function runIntro({ container, loader, onComplete }) {
     container.appendChild(wrap);
   }
 
-  // === LAPIS 1: Cold Open HT Ringkas ===
+  // === LAPIS 1: Cold Open Lawu (Tanpa Border, Gelap Pekat, Serif Mistis) ===
   function showStage1() {
     stage = 1;
     clearTimers();
+    container.classList.add("is-stage-ht");
+    container.classList.remove("is-stage-wa");
     container.replaceChildren();
 
     const wrap = el("div", "intro-stage intro-ht");
@@ -314,18 +357,22 @@ export function runIntro({ container, loader, onComplete }) {
     container.appendChild(wrap);
     onLoaderUpdate(lastSnap);
 
-    const line = introData.hook;
+    const line = formatHookLines(introData.hook);
     let i = 0;
     const typeNext = () => {
       if (i <= line.length) {
         hookText.textContent = line.slice(0, i);
-        if (i > 0 && i % 3 === 0 && line[i - 1] !== " ") {
+        const ch = i > 0 ? line[i - 1] : "";
+        if (ch && ch !== " " && ch !== "\n" && i % 3 === 0) {
           playVoiceBlip("ht");
         }
+        let stepMs = HOOK_TIMING.charMs;
+        if (ch === ",") stepMs += HOOK_TIMING.commaPauseMs;
+        else if (ch === "." && i < line.length) stepMs += HOOK_TIMING.dotPauseMs;
         i += 1;
-        later(typeNext, 40);
+        later(typeNext, stepMs);
       } else {
-        later(revealBrand, 600);
+        later(revealBrand, HOOK_TIMING.holdHookMs);
       }
     };
 
@@ -336,7 +383,7 @@ export function runIntro({ container, loader, onComplete }) {
       hookText.classList.add("hidden");
       titleReveal.classList.remove("hidden");
       later(() => wrap.classList.remove("intro-glitch"), 150);
-      later(() => showStage2(), 1350);
+      later(() => showStage2(), HOOK_TIMING.holdBrandMs);
     };
 
     typeNext();
@@ -346,6 +393,8 @@ export function runIntro({ container, loader, onComplete }) {
   function showStage2() {
     stage = 2;
     clearTimers();
+    container.classList.remove("is-stage-ht");
+    container.classList.add("is-stage-wa");
     signalFill = null;
     signalPct = null;
     container.replaceChildren();
@@ -520,26 +569,43 @@ export function runIntro({ container, loader, onComplete }) {
     function scheduleNext(immediate = false) {
       cancelStep();
       if (msgIdx >= msgs.length) {
-        finishChat();
+        // Napas pendek setelah pesan terakhir biar gak langsung kepotong
+        stepTimer = later(() => {
+          stepTimer = null;
+          finishChat();
+        }, Math.round(CHAT_TIMING.endBeatMs * speedMultiplier));
         return;
       }
 
-      const msg = msgs[msgIdx];
-      const delay = immediate ? 30 : Math.round((msg.delayMs ?? 300) * speedMultiplier);
-      const typingDur = immediate ? 180 : Math.round((msg.typingMs ?? 650) * speedMultiplier);
+      const prevMsg = msgIdx > 0 ? msgs[msgIdx - 1] : null;
+      const nextMsg = msgs[msgIdx];
+
+      const readPrevMs = hitungDurasiBaca(prevMsg, msgIdx === 1);
+      const typingDurRaw = Math.min(
+        CHAT_TIMING.maxTypingMs,
+        Math.max(CHAT_TIMING.minTypingMs, nextMsg.typingMs ?? 1100)
+      );
+      const totalCycleMs = Math.max(
+        readPrevMs,
+        (nextMsg.delayMs ?? 0) + (nextMsg.typingMs ?? 0)
+      );
+      const delayRaw = Math.max(750, totalCycleMs - typingDurRaw);
+
+      const delay = immediate ? 30 : Math.round(delayRaw * speedMultiplier);
+      const typingDur = immediate ? 180 : Math.round(typingDurRaw * speedMultiplier);
 
       if (!isTyping) {
         stepTimer = later(() => {
           stepTimer = null;
-          if (msg.speakerId === "rendra") {
+          if (nextMsg.speakerId === "rendra") {
             subEl.textContent = "mengetik balasan...";
             subEl.classList.add("is-typing-text");
             typingRow.classList.add("hidden");
           } else {
-            subEl.textContent = `${msg.sender} sedang mengetik...`;
+            subEl.textContent = `${nextMsg.sender} sedang mengetik...`;
             subEl.classList.add("is-typing-text");
-            typingSender.textContent = msg.sender;
-            typingSender.style.color = SENDER_COLORS[msg.speakerId] || "#8fa3b5";
+            typingSender.textContent = nextMsg.sender;
+            typingSender.style.color = SENDER_COLORS[nextMsg.speakerId] || "#8fa3b5";
             typingRow.classList.remove("hidden");
             scrollBottom();
           }
@@ -552,7 +618,7 @@ export function runIntro({ container, loader, onComplete }) {
             subEl.classList.remove("is-typing-text");
             isTyping = false;
 
-            renderBubble(msg, false);
+            renderBubble(nextMsg, false);
             msgIdx += 1;
             scheduleNext(false);
           }, typingDur);
@@ -578,7 +644,7 @@ export function runIntro({ container, loader, onComplete }) {
 
     speedBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      speedMultiplier = speedMultiplier === 1 ? 0.35 : 1;
+      speedMultiplier = speedMultiplier === 1 ? 0.4 : 1;
       speedBtn.textContent = speedMultiplier === 1 ? "1x" : "2.5x";
     });
 
