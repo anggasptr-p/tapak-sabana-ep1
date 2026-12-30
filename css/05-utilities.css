@@ -1,0 +1,226 @@
+/* =========================================================
+   05-UTILITIES.CSS — NOSCRIPT, KEYFRAMES, MEDIA, & .hidden
+   WAJIB di-load paling terakhir di <head>
+   ========================================================= */
+
+.noscript-box {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-noscript);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: var(--bg-malam);
+  color: var(--senter);
+  line-height: 1.6;
+}
+
+/* === ANIMASI RINGAN (OPACITY & TRANSFORM SAJA) === */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hookFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes breathingPulse {
+  0%, 100% { opacity: 0.56; }
+  50% { opacity: 0.84; }
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes endingEmberGlow {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes waTypingDot {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes glitchShake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}
+
+/* === RESPONSIF HP POTRET (VIVO Y12) === */
+@media (max-width: 520px) {
+  .intro-layer.is-stage-wa {
+    padding:
+      var(--safe-top)
+      var(--safe-right)
+      var(--safe-bottom)
+      var(--safe-left);
+  }
+
+  .ios-wa-phone {
+    max-width: 100%;
+    max-height: 100%;
+    border: none;
+    border-radius: 0;
+  }
+
+  .panel {
+    padding: 20px 16px;
+  }
+
+  .story-panel {
+    padding: 14px;
+    max-height: 55dvh;
+  }
+
+  .intro-hook {
+    font-size: clamp(1.28rem, 5.5vw, 1.62rem);
+    line-height: 1.65;
+  }
+
+  .intro-brand {
+    font-size: 1.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hud-badge {
+    font-size: 0.64rem;
+    padding: 5px 8px;
+  }
+
+  .hud-mental .meter-track {
+    width: 38px;
+  }
+
+  .hud-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .hud-spacer {
+    display: none;
+  }
+
+  .hud-walk-btn {
+    min-width: 108px;
+    padding: 12px 22px;
+  }
+
+  .hud-icon-btn {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* === RESPONSIF LANSKAP PENDEK === */
+@media (max-height: 520px) {
+  .intro-ht {
+    min-height: 76dvh;
+  }
+
+  .ios-statusbar,
+  .ios-homebar {
+    display: none;
+  }
+
+  .ios-wa-phone {
+    max-height: 100%;
+    border-radius: 14px;
+  }
+
+  .story-panel {
+    max-height: 62dvh;
+  }
+
+  .lobby-content {
+    padding:
+      calc(14px + var(--safe-top))
+      20px
+      calc(12px + var(--safe-bottom))
+      20px;
+    gap: 6px;
+  }
+
+  .lobby-header {
+    margin-top: 0;
+  }
+
+  .lobby-title::after {
+    margin-top: 6px;
+  }
+
+  .lobby-warning-quote {
+    margin: 2px 0;
+    font-size: 0.9rem;
+  }
+
+  .lobby-menu-panel {
+    margin-bottom: 4px;
+    gap: 4px;
+  }
+
+  .btn-primary-horror {
+    min-height: 50px;
+    padding: 12px 30px;
+  }
+
+  .btn-secondary-horror {
+    min-height: 44px;
+    padding: 10px 26px;
+  }
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === UTILITY PENUTUP (WAJIB DI PALING BAWAH) === */
+.hidden {
+  display: none !important;
+}
