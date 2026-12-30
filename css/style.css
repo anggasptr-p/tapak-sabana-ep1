@@ -1661,6 +1661,7 @@ h1 {
   font-family: var(--font-horror);
   font-size: 0.98rem;
   font-weight: 500;
+  font-variant-numeric: lining-nums;
   letter-spacing: 0.04em;
   line-height: 1.45;
   color: #c3c8cf;
