@@ -68,6 +68,7 @@ button:focus-visible {
 }
 
 /* Scrollbar tipis buat daftar chat & dialog panjang */
+.wa-body,
 .chat-log,
 .story-panel,
 .drawer-body {
@@ -75,12 +76,14 @@ button:focus-visible {
   scrollbar-color: #364552 transparent;
 }
 
+.wa-body::-webkit-scrollbar,
 .chat-log::-webkit-scrollbar,
 .story-panel::-webkit-scrollbar,
 .drawer-body::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
+.wa-body::-webkit-scrollbar-thumb,
 .chat-log::-webkit-scrollbar-thumb,
 .story-panel::-webkit-scrollbar-thumb,
 .drawer-body::-webkit-scrollbar-thumb {
@@ -510,8 +513,18 @@ h1 {
   );
 }
 
-.intro-layer.is-stage-ht::before {
+.intro-layer.is-stage-ht::before,
+.intro-layer.is-stage-wa::before {
   opacity: 0;
+}
+
+.intro-layer.is-stage-wa {
+  background: #06080b;
+  padding:
+    calc(10px + var(--safe-top))
+    calc(10px + var(--safe-right))
+    calc(10px + var(--safe-bottom))
+    calc(10px + var(--safe-left));
 }
 
 .intro-fade-out {
@@ -750,6 +763,495 @@ h1 {
   transition: width 0.2s ease;
 }
 
+/* =========================================================
+   LAPIS 2: SIMULASI REKAMAN LAYAR WHATSAPP iOS (DARK MODE)
+   ========================================================= */
+.ios-wa-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ios-wa-phone {
+  width: 100%;
+  max-width: 410px;
+  height: 100%;
+  max-height: 780px;
+  background: #0b141a;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.78);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Status bar iPhone */
+.ios-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px 6px;
+  background: #172127;
+  color: #f2f5f7;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.ios-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-rec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ios-rec-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: softPulse 1.2s ease-in-out infinite;
+}
+
+.ios-rec-pill.is-done {
+  background: rgba(143, 163, 181, 0.14);
+  border-color: rgba(143, 163, 181, 0.3);
+  color: #9cb0c2;
+}
+
+.ios-rec-pill.is-done::before {
+  background: #73b082;
+  animation: none;
+}
+
+.ios-sys-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ios-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+
+.ios-signal i {
+  display: block;
+  width: 2.5px;
+  border-radius: 1px;
+  background: #f2f5f7;
+}
+
+.ios-signal i:nth-child(1) { height: 4px; }
+.ios-signal i:nth-child(2) { height: 6px; }
+.ios-signal i:nth-child(3) { height: 8px; }
+.ios-signal i:nth-child(4) { height: 10px; opacity: 0.4; }
+
+.ios-wifi {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex-shrink: 0;
+  color: #f2f5f7;
+}
+
+.ios-batt {
+  position: relative;
+  width: 20px;
+  height: 10px;
+  border: 1.2px solid rgba(242, 245, 247, 0.65);
+  border-radius: 3px;
+  padding: 1.5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ios-batt::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 2.5px;
+  width: 1.5px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(242, 245, 247, 0.65);
+}
+
+.ios-batt-fill {
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: 1px;
+  background: #e08282;
+}
+
+/* Header WA iOS */
+.wa-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  background: #172127;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.wa-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: #53bdeb;
+  flex-shrink: 0;
+}
+
+.wa-chev {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.wa-unread {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.wa-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #274152 0%, #162530 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e8edf2;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wa-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.wa-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #e9edef;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-subtitle {
+  font-size: 0.72rem;
+  color: #8696a0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.wa-subtitle.is-typing-text {
+  color: #00a884;
+  font-weight: 500;
+}
+
+.wa-header-actions {
+  flex-shrink: 0;
+}
+
+.wa-mini-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: #d1d7db;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+
+.wa-mini-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Body Chat */
+.wa-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  background-color: #0b141a;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+
+.wa-date-pill {
+  align-self: center;
+  background: #182229;
+  color: #8696a0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.wa-system-note {
+  align-self: center;
+  max-width: 90%;
+  text-align: center;
+  background: rgba(24, 34, 41, 0.88);
+  color: #ffd279;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 2px;
+}
+
+.wa-bubble {
+  max-width: 84%;
+  padding: 7px 10px 6px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: #e9edef;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  animation: panelFadeIn 0.18s ease;
+  word-wrap: break-word;
+}
+
+.wa-bubble.is-in {
+  align-self: flex-start;
+  background: #202c33;
+}
+
+.wa-bubble.is-in.has-tail {
+  border-top-left-radius: 3px;
+}
+
+.wa-bubble.is-out {
+  align-self: flex-end;
+  background: #005c4b;
+}
+
+.wa-bubble.is-out.has-tail {
+  border-top-right-radius: 3px;
+}
+
+/* Pesan red-flag Wahyu dikasih aksen merah halus */
+.wa-bubble.is-flag {
+  border-left: 2.5px solid #c94a4a;
+}
+
+.wa-sender {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.wa-msg-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.wa-text {
+  flex: 1 1 auto;
+  text-align: left;
+  white-space: pre-line;
+}
+
+.wa-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.65rem;
+  color: rgba(233, 237, 239, 0.62);
+  line-height: 1;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.wa-ticks {
+  display: inline-flex;
+  align-items: center;
+  color: #53bdeb;
+}
+
+/* Indikator mengetik 3 titik */
+.wa-bubble.is-typing {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 12px;
+}
+
+.wa-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 12px;
+}
+
+.wa-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8696a0;
+  animation: waTypingDot 1.1s ease-in-out infinite;
+}
+
+.wa-dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.wa-dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* Composer bawah WA */
+.wa-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #172127;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.wa-plus {
+  color: #53bdeb;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.wa-input-pill {
+  flex: 1;
+  background: #243139;
+  color: #8696a0;
+  font-size: 0.82rem;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.wa-mic {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
+  color: #8696a0;
+}
+
+/* Dock progres & tombol Mulai Pendakian */
+.wa-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #11191f;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.wa-dock-status {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #9cb0c2;
+  line-height: 1.35;
+}
+
+.wa-dock-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.wa-cta-btn {
+  background: rgba(78, 94, 109, 0.34);
+  border: 1px solid rgba(232, 237, 242, 0.24);
+  border-radius: 8px;
+  color: var(--senter);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 8px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.wa-cta-btn.is-ready {
+  background: var(--aksen-merah);
+  border-color: rgba(232, 237, 242, 0.34);
+}
+
+.wa-cta-btn.is-ready:hover {
+  background: var(--aksen-merah-hover);
+}
+
+.wa-cta-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Home indicator iPhone */
+.ios-homebar {
+  width: 118px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 6px auto 8px;
+  flex-shrink: 0;
+}
+
 /* Chat Malam H-1 (fallback / kompatibilitas kelas lama) */
 .chat-card {
   display: flex;
@@ -912,6 +1414,17 @@ h1 {
   50% { opacity: 1; }
 }
 
+@keyframes waTypingDot {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
 @keyframes blinkCursor {
   to { opacity: 0; }
 }
@@ -926,6 +1439,21 @@ h1 {
 
 /* === RESPONSIF HP POTRET (VIVO Y12) === */
 @media (max-width: 520px) {
+  .intro-layer.is-stage-wa {
+    padding:
+      var(--safe-top)
+      var(--safe-right)
+      var(--safe-bottom)
+      var(--safe-left);
+  }
+
+  .ios-wa-phone {
+    max-width: 100%;
+    max-height: 100%;
+    border: none;
+    border-radius: 0;
+  }
+
   .panel {
     padding: 20px 16px;
   }
@@ -983,6 +1511,16 @@ h1 {
 @media (max-height: 520px) {
   .intro-ht {
     min-height: 76dvh;
+  }
+
+  .ios-statusbar,
+  .ios-homebar {
+    display: none;
+  }
+
+  .ios-wa-phone {
+    max-height: 100%;
+    border-radius: 14px;
   }
 
   .chat-log {
