@@ -3,13 +3,53 @@
     "title": "Tapak Sabana: Sumpah di Kaki Lawu",
     "subtitle": "Episode 1 — Edisi Web 2.5D (Bab 1–10)",
     "episode": "Ep.1 (Bab 1–10)",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "initial_state": {
     "wahyu_ditolak": false,
     "tekanan_mental_tim": 0,
     "jejak_ke_6_tercatat": false,
     "pilihan_akhir": null
+  },
+  "asset_manifest": {
+    "lobby": "lobby/lobby-lawu.webp",
+    "bg": [
+      "bg/bg-kamar-rendra.webp",
+      "bg/bg-basecamp-cetho.webp",
+      "bg/bg-candi-cetho.webp",
+      "bg/bg-hutan-sore.webp",
+      "bg/bg-hutan-malam.webp",
+      "bg/bg-pengikik-kabut.webp",
+      "bg/bg-bulak-badai.webp"
+    ],
+    "rear": [
+      "rear/rear-hutan-sore.webp",
+      "rear/rear-hutan-malam.webp",
+      "rear/rear-sabana-malam.webp"
+    ],
+    "chr": [
+      "chr/chr-dimas.webp",
+      "chr/chr-nadia.webp",
+      "chr/chr-bagas.webp",
+      "chr/chr-fajar.webp",
+      "chr/chr-wahyu.webp",
+      "chr/chr-wahyu-noleh.webp"
+    ],
+    "fg": [
+      "fg/fg-cabang-pinus.webp",
+      "fg/fg-ilalang-badai.webp",
+      "fg/fg-papan-jalur.webp"
+    ],
+    "fx": [
+      "fx/fx-fog-puff.webp",
+      "fx/fx-paper-grain.webp"
+    ],
+    "insert": [
+      "insert/ins-tas-wahyu.webp",
+      "insert/ins-cok-bakal.webp",
+      "insert/ins-jejak-5.webp",
+      "insert/ins-jaket-kering.webp"
+    ]
   },
   "characters": [
     {
@@ -150,7 +190,7 @@
         "time": "22:41",
         "typingMs": 550,
         "delayMs": 300,
-        "text": "siap bang aman 🤙 ketemu besok pagi"
+        "text": "siap bang aman 🤙 ketemu besok sore"
       },
       {
         "speakerId": "dimas",
@@ -158,7 +198,7 @@
         "time": "22:41",
         "typingMs": 600,
         "delayMs": 350,
-        "text": "05:00 WIB kumpul Basecamp Cetho. Jangan ada yang telat."
+        "text": "14:30 WIB kumpul Basecamp Cetho. Kita start sore biar bisa nge-camp di atas terus ngejar sunrise besok pagi. Jangan ada yang telat."
       }
     ]
   },
@@ -168,20 +208,25 @@
       "chapter": "Bab 1",
       "location": "Bab 1 • Malam H-1 • Rumah Rendra",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-kamar-rendra.webp",
+        "lightingMode": "kamar",
+        "fogDensity": 0.06,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": false,
+        "characters": []
+      },
       "text": "Layar HP meredup setelah balasan terakhir Bang Dimas. Di pojok kamar, carrier hitamku sudah berdiri penuh. Sebagai sweeper—orang paling belakang—aku nggak boleh cuma ngandelin semangat.\n\nEmpat barang wajib masuk daftar periksa malam ini: HT di CH 04 (142.850 MHz), emergency blanket, P3K lapangan, dan catatan data medis tiap anggota.",
       "choices": [
         {
           "label": "Uji ulang frekuensi HT & simpan catatan medis",
-          "effects": {
-            "tekanan_mental_delta": 0
-          },
+          "effects": { "tekanan_mental_delta": 0 },
           "next": "b1_02"
         },
         {
           "label": "Kirim pesan pribadi ke Wahyu soal jaket & sepatu",
-          "effects": {
-            "tekanan_mental_delta": 4
-          },
+          "effects": { "tekanan_mental_delta": 4 },
           "next": "b1_02"
         }
       ]
@@ -190,28 +235,45 @@
       "chapter": "Bab 1",
       "location": "Bab 1 • Malam H-1 • Catatan Sweeper",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-kamar-rendra.webp",
+        "lightingMode": "kamar",
+        "fogDensity": 0.08,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": false,
+        "htActive": true,
+        "sfx": "ht_static_short",
+        "characters": []
+      },
       "text": "HT berdesis pelan satu detik lalu hening. Aku menatap kembali lima nama lain di grup Tapak Sabana: Dimas di depan, Nadia, Bagas, Fajar di tengah, lalu anak SMA 18 tahun bernama Wahyu.\n\nAturan komunitas ini lahir bukan buat gaya-gayaan: kuota enam orang, minimal dua eks-Mapala. Yang paling depan menjaga arah. Yang paling belakang memastikan nggak ada satu pun yang tertinggal… atau ikut sesuatu yang seharusnya nggak naik.",
       "choices": [
         {
           "label": "Berangkat menuju Basecamp Candi Cetho",
-          "effects": {
-            "tekanan_mental_delta": 0
-          },
+          "effects": { "tekanan_mental_delta": 0 },
           "next": "b2_01"
         }
       ]
     },
     "b2_01": {
       "chapter": "Bab 2",
-      "location": "Bab 2 • Basecamp Cetho (1.470+ mdpl)",
+      "location": "Bab 2 • Basecamp Cetho (1.470+ mdpl) • 14:30 WIB",
       "speaker": "Bang Dimas",
-      "text": "Udara dini hari di halaman basecamp menusuk tulang, bau kayu basah campur kopi tubruk. Kabut tipis sudah merayap di atas parkiran motor.\n\n\"Semua lengkap, Ren. Kecuali satu—tuh anak baru udah nongol pakai senyum lebar. Coba lo screening barangnya dulu sebelum kita registrasi.\"",
+      "scene": {
+        "bg": "bg/bg-basecamp-cetho.webp",
+        "lightingMode": "sore_mendung",
+        "fogDensity": 0.24,
+        "rainIntensity": 0,
+        "windIntensity": 0.1,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"],
+        "visibleCharacters": ["dimas", "wahyu"]
+      },
+      "text": "Udara sore di halaman basecamp menusuk tulang, bau kayu basah campur kopi tubruk. Kabut tipis sudah merayap di atas parkiran motor.\n\n\"Semua lengkap, Ren. Kecuali satu—tuh anak baru udah nongol pakai senyum lebar. Coba lo screening barangnya dulu sebelum kita registrasi.\"",
       "choices": [
         {
           "label": "Hampiri Wahyu & periksa isi tasnya",
-          "effects": {
-            "tekanan_mental_delta": 0
-          },
+          "effects": { "tekanan_mental_delta": 0 },
           "next": "b2_02"
         }
       ]
@@ -220,7 +282,19 @@
       "chapter": "Bab 2",
       "location": "Bab 2 • Screening Perlengkapan",
       "speaker": "Bang Rendra (POV)",
-      "text": "Begitu resleting tas Wahyu dibuka, dadaku langsung dingin. Nggak ada jaket polar, cuma windbreaker biru tua tipis. Nggak ada headlamp cadangan. Di kakinya terpasang sepatu kets kota bersol nyaris rata.\n\n\"Aman kok, Bang,\" katanya enteng sambil betulin tali tas. \"Kata temen saya yang penting kuat nanjak aja. Lagian nanti sore udah turun kabut paling sebentar.\"\n\nBang Dimas menunggu di meja registrasi, matanya melempar keputusan ke arahku.",
+      "scene": {
+        "bg": "bg/bg-basecamp-cetho.webp",
+        "insert": "insert/ins-tas-wahyu.webp",
+        "insertCaption": "Windbreaker biru tua tipis & sepatu kets sol nyaris rata.",
+        "lightingMode": "sore_mendung",
+        "fogDensity": 0.26,
+        "rainIntensity": 0,
+        "windIntensity": 0.12,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"],
+        "visibleCharacters": ["wahyu"]
+      },
+      "text": "Begitu resleting tas Wahyu dibuka, dadaku langsung dingin. Nggak ada jaket polar, cuma windbreaker biru tua tipis. Nggak ada headlamp cadangan. Di kakinya terpasang sepatu kets kota bersol nyaris rata.\n\n\"Aman kok, Bang,\" katanya enteng sambil betulin tali tas. \"Kata temen saya yang penting kuat nanjak aja. Lagian paling kabut malem bentar, besok pagi juga cerah liat sunrise.\"\n\nBang Dimas menunggu di meja registrasi, matanya melempar keputusan ke arahku.",
       "choices": [
         {
           "label": "Tolak tegas Wahyu ikut naik (Keselamatan di atas segalanya)",
@@ -233,16 +307,12 @@
         },
         {
           "label": "Izinkan ikut dengan syarat ketat: pinjam headlamp & posisi #5 tepat di depanku",
-          "effects": {
-            "tekanan_mental_delta": 8
-          },
+          "effects": { "tekanan_mental_delta": 8 },
           "next": "b2_03"
         },
         {
           "label": "Diam & serahkan penuh keputusan ke Bang Dimas",
-          "effects": {
-            "tekanan_mental_delta": 14
-          },
+          "effects": { "tekanan_mental_delta": 14 },
           "next": "b2_03"
         }
       ]
@@ -251,7 +321,16 @@
       "chapter": "Bab 2",
       "location": "Bab 2 • Meja Registrasi Cetho",
       "speaker": "Bang Rendra (POV)",
-      "text": "Aku menutup tas Wahyu pelan. \"Maaf, Yu. Kalau turun badai di Bulak Peperangan, sepatu ini nggak bakal nolong lo—dan gue nggak mau bawa orang pulang dalam keadaan kaku.\"\n\nWajah Wahyu berubah kecut, sempat mendebat sebentar lalu mengalah. Bang Dimas akhirnya sepakat menunda jadwal dan meninjau ulang kuota tim. Suasana parkiran mendadak canggung, tapi dinginnya pagi ini terasa jauh lebih masuk akal.",
+      "scene": {
+        "bg": "bg/bg-basecamp-cetho.webp",
+        "lightingMode": "sore_mendung",
+        "fogDensity": 0.30,
+        "rainIntensity": 0.05,
+        "windIntensity": 0.15,
+        "flashlightAllowed": false,
+        "characters": []
+      },
+      "text": "Aku menutup tas Wahyu pelan. \"Maaf, Yu. Kalau turun badai di Bulak Peperangan, sepatu ini nggak bakal nolong lo—dan gue nggak mau bawa orang pulang dalam keadaan kaku.\"\n\nWajah Wahyu berubah kecut, sempat mendebat sebentar lalu mengalah. Bang Dimas akhirnya sepakat menunda jadwal dan meninjau ulang kuota tim. Suasana parkiran mendadak canggung, tapi dinginnya sore ini terasa jauh lebih masuk akal.",
       "choices": [
         {
           "label": "Lihat hasil keputusan",
@@ -266,6 +345,18 @@
       "ending_title": "Batal di Basecamp",
       "location": "Early Ending • Basecamp Cetho",
       "speaker": "Sistem",
+      "scene": {
+        "bg": "bg/bg-basecamp-cetho.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.42,
+        "rainIntensity": 0,
+        "windIntensity": 0.05,
+        "flashlightAllowed": false,
+        "htActive": true,
+        "htGlow": "green",
+        "sfx": "ht_beep_once",
+        "characters": []
+      },
       "text": "EARLY ENDING — BATAL DI BASECAMP\n\nSemua anggota pulang dalam keadaan utuh. Nggak ada supata yang terucap di atas sana, nggak ada nama yang hilang di buku registrasi.\n\nTapi malam itu, sebelum sinyal benar-benar kembali normal di kota, layar HT di dalam tasmu sempat berkedip hijau sekali—hanya sekali—di saluran 142.850 MHz.\n\n[Tekanan Mental: Rendah • Wahyu Ditolak: Ya]",
       "choices": [
         {
@@ -277,8 +368,17 @@
     },
     "b2_03": {
       "chapter": "Bab 2",
-      "location": "Bab 2 • Gerbang Registrasi Cetho",
+      "location": "Bab 2 • Gerbang Registrasi Cetho • 15:15 WIB",
       "speaker": "Bang Dimas",
+      "scene": {
+        "bg": "bg/bg-basecamp-cetho.webp",
+        "lightingMode": "sore_mendung",
+        "fogDensity": 0.28,
+        "rainIntensity": 0,
+        "windIntensity": 0.14,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Nama enam orang akhirnya tercatat di buku pos: Dimas, Nadia, Bagas, Fajar, Wahyu, Rendra. Kuota penuh.\n\n\"Inget formasi,\" kata Bang Dimas sambil mengencangkan tali dada carrier. \"Aku di #1, Nadia #2, Bagas #3, Fajar #4. Wahyu di #5 biar nggak keluar pandangan. Rendra tutup belakang di #6.\"\n\nAku menatap punggung berjaket biru tua Wahyu. Selama dia tetap satu-dua langkah di depanku, aku pikir semuanya bisa dikontrol.",
       "choices": [
         {
@@ -290,9 +390,19 @@
     },
     "b3_01": {
       "chapter": "Bab 3",
-      "location": "Bab 3 • Pelataran Candi Cetho",
+      "location": "Bab 3 • Pelataran Candi Cetho • 15:30 WIB",
       "speaker": "Bang Rendra (POV)",
-      "text": "Langkah pertama melewati susunan batu andesit Candi Cetho selalu terasa beda. Wangi kemenyan tipis mengambang bersama udara lembap, memotong sisa suara kendaraan dari bawah.\n\nNadia dan Bagas mengecilkan suara obrolan secara refleks. Hanya langkah sepatu Wahyu yang terdengar sedikit tergesa di antara batu basah.",
+      "scene": {
+        "bg": "bg/bg-candi-cetho.webp",
+        "rear": "rear/rear-hutan-sore.webp",
+        "lightingMode": "sore_mendung",
+        "fogDensity": 0.30,
+        "rainIntensity": 0,
+        "windIntensity": 0.15,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
+      "text": "Langkah pertama melewati susunan batu andesit Candi Cetho di bawah sisa cahaya sore selalu terasa beda. Wangi kemenyan tipis mengambang bersama udara lembap, memotong sisa suara kendaraan dari bawah.\n\nNadia dan Bagas mengecilkan suara obrolan secara refleks. Hanya langkah sepatu Wahyu yang terdengar sedikit tergesa di antara batu basah.",
       "choices": [
         {
           "label": "Lanjutkan ke gerbang hutan cemara",
@@ -305,27 +415,32 @@
       "chapter": "Bab 3",
       "location": "Bab 3 • Batas Hutan & Candi",
       "speaker": "Wahyu",
+      "scene": {
+        "bg": "bg/bg-candi-cetho.webp",
+        "rear": "rear/rear-hutan-sore.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "sore_mendung",
+        "fogDensity": 0.34,
+        "rainIntensity": 0.05,
+        "windIntensity": 0.18,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Begitu masuk jalur tanah merah pertama, Wahyu menoleh setengah badan sambil nyengir tipis.\n\n\"Serius nih Bang nggak boleh ngomong aneh-aneh? Kayak mistis banget. Padahal rame juga jalur Cetho di medsos.\"\n\nDi depan, Bang Dimas nggak berhenti melangkah, tapi bahunya sedikit menegang.",
       "choices": [
         {
           "label": "Tegur pelan tapi tegas: hormati tempat orang",
-          "effects": {
-            "tekanan_mental_delta": 2
-          },
+          "effects": { "tekanan_mental_delta": 2 },
           "next": "b3_03"
         },
         {
           "label": "Ajak semua berhenti 15 detik buat doa bersama",
-          "effects": {
-            "tekanan_mental_delta": 0
-          },
+          "effects": { "tekanan_mental_delta": 0 },
           "next": "b3_03"
         },
         {
           "label": "Diamkan saja biar cepat lewat",
-          "effects": {
-            "tekanan_mental_delta": 6
-          },
+          "effects": { "tekanan_mental_delta": 6 },
           "next": "b3_03"
         }
       ]
@@ -334,6 +449,17 @@
       "chapter": "Bab 3",
       "location": "Bab 3 • Pintu Masuk Jalur",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-candi-cetho.webp",
+        "rear": "rear/rear-hutan-sore.webp",
+        "fg": "fg/fg-papan-jalur.webp",
+        "lightingMode": "sore_kabut",
+        "fogDensity": 0.38,
+        "rainIntensity": 0.10,
+        "windIntensity": 0.20,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Papan penunjuk jalur menghilang di belakang punggungku. Di depan, lima siluet mulai bergerak dalam satu garis lurus menembus rimbun cemara. Dari sini, suara kota resmi putus.",
       "choices": [
         {
@@ -345,8 +471,19 @@
     },
     "b4_01": {
       "chapter": "Bab 4",
-      "location": "Bab 4 • Pos 1 • Mbah Branti",
+      "location": "Bab 4 • Pos 1 • Mbah Branti • 16:30 WIB",
       "speaker": "Nadia",
+      "scene": {
+        "bg": "bg/bg-hutan-sore.webp",
+        "rear": "rear/rear-hutan-sore.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "sore_kabut",
+        "fogDensity": 0.44,
+        "rainIntensity": 0.18,
+        "windIntensity": 0.22,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Jalur menuju Pos 1 menanjak konsisten. Lumut hijau menutup batang pohon tua di kiri-kanan. Kabut datang lebih cepat dari prakiraan cuaca tadi pagi.\n\n\"Dim, napas anak belakang udah mulai putus-putus tuh,\" bisik Nadia pelan saat berhenti sebentar meneguk air.",
       "choices": [
         {
@@ -360,35 +497,53 @@
       "chapter": "Bab 4",
       "location": "Bab 4 • Selepas Pos 1",
       "speaker": "Wahyu",
+      "scene": {
+        "bg": "bg/bg-hutan-sore.webp",
+        "rear": "rear/rear-hutan-sore.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "sore_kabut",
+        "fogDensity": 0.50,
+        "rainIntensity": 0.24,
+        "windIntensity": 0.24,
+        "flashlightAllowed": false,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Sepatu kets Wahyu dua kali nyaris tergelincir di tanah liat. Dia menggerutu lirih—cukup keras untuk terdengar olehku di urutan keenam.\n\n\"Gila, nggak nyampe-nyampe ya. Di video cuma kelihatan deket banget, ternyata capek anjing.\"\n\nUdara di antara batang cemara seperti langsung berhenti bergerak satu detik.",
       "choices": [
         {
           "label": "Tenangkan napasnya & atur ulang ritme langkah",
-          "effects": {
-            "tekanan_mental_delta": 3
-          },
+          "effects": { "tekanan_mental_delta": 3 },
           "next": "b5_01"
         },
         {
           "label": "Peringatkan keras supaya berhenti mengeluh (ngresula)",
-          "effects": {
-            "tekanan_mental_delta": 7
-          },
+          "effects": { "tekanan_mental_delta": 7 },
           "next": "b5_01"
         },
         {
           "label": "Minta Bang Dimas jeda 5 menit tanpa banyak bicara",
-          "effects": {
-            "tekanan_mental_delta": 4
-          },
+          "effects": { "tekanan_mental_delta": 4 },
           "next": "b5_01"
         }
       ]
     },
     "b5_01": {
       "chapter": "Bab 5",
-      "location": "Bab 5 • Pos 2 • Jalur Cetho",
+      "location": "Bab 5 • Pos 2 • Jalur Cetho • 17:52 WIB",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.54,
+        "rainIntensity": 0.28,
+        "windIntensity": 0.25,
+        "flashlightAllowed": true,
+        "flashlightAutoOn": true,
+        "flashlightShake": 0.15,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Jam tangan menunjukkan 17:52, tapi kanopi cemara menelan sisa cahaya sore sampai rasanya sudah tengah malam. Senter mulai dinyalakan satu per satu.\n\nDi depanku, lima punggung tenggelam sebagian ke dalam kabut biru kelabu. Punggung jaket biru tua Wahyu adalah satu-satunya warna yang masih jelas terpotong sorot senterku.",
       "choices": [
         {
@@ -402,20 +557,30 @@
       "chapter": "Bab 5",
       "location": "Bab 5 • Pos 2 • Sinyal Mati",
       "speaker": "Bagas",
+      "scene": {
+        "bg": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.56,
+        "rainIntensity": 0.28,
+        "windIntensity": 0.25,
+        "flashlightAllowed": true,
+        "flashlightStepDown": true,
+        "flashlightShake": 0.20,
+        "sfx": "ht_static_short",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Bagas menoleh sedikit sambil menggoyang layar ponselnya. \"Baterai gua aneh banget, Ren. Tadi di Pos 1 masih 62 persen, sekarang drop ke 14. Padahal mode pesawat.\"\n\nDi saat bersamaan, Fajar membenarkan tali tasnya. \"Suhu turun cepet banget. Jangan berhenti kelamaan.\"",
       "choices": [
         {
           "label": "Suruh semua matikan HP & hemat daya headlamp",
-          "effects": {
-            "tekanan_mental_delta": 3
-          },
+          "effects": { "tekanan_mental_delta": 3 },
           "next": "b5_03"
         },
         {
           "label": "Cek jarak rapat antaranggota lewat senter",
-          "effects": {
-            "tekanan_mental_delta": 6
-          },
+          "effects": { "tekanan_mental_delta": 6 },
           "next": "b5_03"
         }
       ]
@@ -424,6 +589,18 @@
       "chapter": "Bab 5",
       "location": "Bab 5 • Menuju Pos 3",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.58,
+        "rainIntensity": 0.22,
+        "windIntensity": 0.22,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.18,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Satu hal kecil mulai mengusik kepalaku: di jalur tanah becek yang kami injak, bau tanah basah bercampur aroma tanah terbakar—seperti abu dingin yang lama disiram gerimis. Padahal nggak ada satu pun perapian di dekat sini.",
       "choices": [
         {
@@ -437,6 +614,20 @@
       "chapter": "Bab 6",
       "location": "Bab 6 • Pos 3 • Cemoro Dowo",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "insert": "insert/ins-cok-bakal.webp",
+        "insertCaption": "Sesaji cok bakal di samping batu hitam — masih segar.",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.60,
+        "rainIntensity": 0.20,
+        "windIntensity": 0.20,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.16,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Jalur menyempit diapit akar hitam yang mencuat seperti jari. Tepat di samping batu gelap di pinggir jalan, sorot senterku menangkap sesuatu yang masih terlalu rapi untuk disebut sampah: sesaji cok bakal.\n\nDaun pisang terlipat, kembang warna pudar, sebatang rokok kretek belum terbakar, dan telur mentah. Masih segar.",
       "choices": [
         {
@@ -450,27 +641,35 @@
       "chapter": "Bab 6",
       "location": "Bab 6 • Batu Hitam & Cok Bakal",
       "speaker": "Wahyu",
+      "scene": {
+        "bg": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "insert": "insert/ins-cok-bakal.webp",
+        "insertCaption": "Ujung sepatu kets nyaris menyenggol takir daun pisang.",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.62,
+        "rainIntensity": 0.20,
+        "windIntensity": 0.22,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.22,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Ujung sepatu Wahyu nyaris menyenggol bungkusan itu. Dia tertawa pendek—tawa gugup yang terdengar terlalu nyaring di hutan sunyi.\n\n\"Hah, kirain apaan. Sampah sesaji gini masih aja ditaruh di jalur?\"",
       "choices": [
         {
           "label": "Tarik bahu Wahyu menjauh & perintahkan semua melintas dengan sopan",
-          "effects": {
-            "tekanan_mental_delta": 5
-          },
+          "effects": { "tekanan_mental_delta": 5 },
           "next": "b6_03"
         },
         {
           "label": "Rapikan pinggir daun tanpa menyentuh isinya & gumamkan permisi",
-          "effects": {
-            "tekanan_mental_delta": 8
-          },
+          "effects": { "tekanan_mental_delta": 8 },
           "next": "b6_03"
         },
         {
           "label": "Abaikan & suruh tim cepat lanjut naik",
-          "effects": {
-            "tekanan_mental_delta": 18
-          },
+          "effects": { "tekanan_mental_delta": 18 },
           "next": "b6_03"
         }
       ]
@@ -479,6 +678,19 @@
       "chapter": "Bab 6",
       "location": "Bab 6 • Punggungan Gelap",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.66,
+        "rainIntensity": 0.20,
+        "windIntensity": 0.30,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.24,
+        "sfx": "wind_neck",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Kami meninggalkan batu hitam itu di belakang. Anehnya, begitu jaraknya lewat sepuluh langkah, angin dingin nggak lagi meniup dari depan jalur—melainkan terasa mengembus tepat di tengkukku.",
       "choices": [
         {
@@ -492,20 +704,32 @@
       "chapter": "Bab 7",
       "location": "Bab 7 • Pos 4 • Pengikik",
       "speaker": "HT (CH 04 • 142.850 MHz)",
+      "scene": {
+        "bg": "bg/bg-pengikik-kabut.webp",
+        "bgFallback": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.80,
+        "rainIntensity": 0.22,
+        "windIntensity": 0.34,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.28,
+        "htActive": true,
+        "sfx": "ht_static_loop",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"],
+        "visibleCharacters": ["fajar", "wahyu"]
+      },
       "text": "Jarak pandang jatuh drastis. Ujung sorot senterku hanya tembus sampai punggung Fajar di urutan #4—Bang Dimas di depan sudah lenyap menjadi titik buram.\n\nTiba-tiba HT di tali dadaku berbunyi sendiri tanpa tombol ditekan.\n\n\"Ksshhh... ksshh...\"",
       "choices": [
         {
           "label": "Panggil Bang Dimas lewat HT untuk rapat formasi",
-          "effects": {
-            "tekanan_mental_delta": 6
-          },
+          "effects": { "tekanan_mental_delta": 6 },
           "next": "b7_02"
         },
         {
           "label": "Biarkan HT diam, langsung panggil Nadia dengan suara asli",
-          "effects": {
-            "tekanan_mental_delta": 10
-          },
+          "effects": { "tekanan_mental_delta": 10 },
           "next": "b7_02"
         }
       ]
@@ -514,20 +738,32 @@
       "chapter": "Bab 7",
       "location": "Bab 7 • Pos 4 • Suara di Belakang",
       "speaker": "Nadia",
+      "scene": {
+        "bg": "bg/bg-pengikik-kabut.webp",
+        "bgFallback": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-cabang-pinus.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.82,
+        "rainIntensity": 0.24,
+        "windIntensity": 0.38,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.32,
+        "htActive": true,
+        "sfx": "whisper_behind",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"],
+        "visibleCharacters": ["fajar", "wahyu"]
+      },
       "text": "Dari depan, suara Nadia terdengar gemetar tipis. \"Ren… tadi lo manggil nama gua nggak? Kok kayak ada suara dari belakang Wahyu.\"\n\nAku menelan ludah. Sepanjang lima belas menit terakhir, aku nggak pernah membuka mulut.",
       "choices": [
         {
           "label": "Jawab tegas: fokus ke depan, jangan noleh ke belakang",
-          "effects": {
-            "tekanan_mental_delta": 6
-          },
+          "effects": { "tekanan_mental_delta": 6 },
           "next": "b7_03"
         },
         {
           "label": "Tepuk bahu Wahyu & tanya apakah dia dengar juga",
-          "effects": {
-            "tekanan_mental_delta": 11
-          },
+          "effects": { "tekanan_mental_delta": 11 },
           "next": "b7_03"
         }
       ]
@@ -536,6 +772,21 @@
       "chapter": "Bab 7",
       "location": "Bab 7 • Batas Hutan & Sabana",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-pengikik-kabut.webp",
+        "bgFallback": "bg/bg-hutan-malam.webp",
+        "rear": "rear/rear-hutan-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "malam_hutan",
+        "fogDensity": 0.78,
+        "rainIntensity": 0.40,
+        "windIntensity": 0.62,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.42,
+        "sfx": "wind_open_rise",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"],
+        "visibleCharacters": ["fajar", "wahyu"]
+      },
       "text": "Kalau tadi aku sempat menyentuh atau memanggil Wahyu, jawabannya baru turun tiga detik kemudian—datar, pendek, seakan suara itu melewati ruangan kosong. Aku nggak punya waktu memikirkannya. Deru angin terbuka sudah meraung di depan kami.",
       "choices": [
         {
@@ -549,6 +800,19 @@
       "chapter": "Bab 8",
       "location": "Bab 8 • Pos 5 • Bulak Peperangan",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "badai_es",
+        "fogDensity": 0.68,
+        "rainIntensity": 0.90,
+        "windIntensity": 0.95,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.78,
+        "sfx": "storm_loop",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Pohon cemara mendadak putus. Kami berdiri di tepi hamparan sabana terbuka—Bulak Peperangan.\n\nNggak ada tempat berlindung selain rumput tinggi yang tertekuk rata dihantam angin. Gerimis es tipis datang dari sisi samping, menyengat pipi seperti jarum.",
       "choices": [
         {
@@ -562,20 +826,28 @@
       "chapter": "Bab 8",
       "location": "Bab 8 • Badai Sabana",
       "speaker": "Fajar",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "badai_es",
+        "fogDensity": 0.72,
+        "rainIntensity": 1.0,
+        "windIntensity": 1.0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.96,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "\"Dim! Wahyu oleng!\" teriak Fajar melawan suara angin.\n\nDi depanku, jaket biru tua Wahyu basah dan berkibar liar. Tangannya telanjang tanpa sarung tangan, bibirnya bergetar hebat sampai giginya beradu. Langkahnya patah dua kali di tanah lumpur.",
       "choices": [
         {
           "label": "Keluarkan emergency blanket & bungkus bahu Wahyu",
-          "effects": {
-            "tekanan_mental_delta": 8
-          },
+          "effects": { "tekanan_mental_delta": 8 },
           "next": "b8_03"
         },
         {
           "label": "Kunci posisi bahu ke bahu & dorong maju ke titik terlindung",
-          "effects": {
-            "tekanan_mental_delta": 12
-          },
+          "effects": { "tekanan_mental_delta": 12 },
           "next": "b8_03"
         }
       ]
@@ -584,6 +856,20 @@
       "chapter": "Bab 8",
       "location": "Bab 8 • Puncak Kepanikan",
       "speaker": "Nadia",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "badai_es",
+        "fogDensity": 0.74,
+        "rainIntensity": 1.0,
+        "windIntensity": 1.0,
+        "flashlightAllowed": true,
+        "flashlightStepDown": true,
+        "flashlightShake": 1.0,
+        "sfx": "storm_peak",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Lampu kepala Bagas berkedip mati lalu menyala redup. Nadia nyaris terduduk di lumpur sambil menahan tangis. Suara angin di atas sabana itu seperti ratusan orang berlari di balik tirai kabut.\n\nDi saat paling genting itu, tak seorang pun lagi terdengar bicara seperti pendaki biasa.",
       "choices": [
         {
@@ -597,6 +883,18 @@
       "chapter": "Bab 9",
       "location": "Bab 9 • Bulak Peperangan • Supata",
       "speaker": "Bang Dimas",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "badai_es",
+        "fogDensity": 0.72,
+        "rainIntensity": 1.0,
+        "windIntensity": 1.0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.88,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Tepat ketika badai berada di puncaknya, Bang Dimas menancapkan kedua tangannya ke tanah, memandang satu per satu wajah di dalam cahaya putih senter yang bergetar.\n\n\"Dengerin semua! Jangan ada yang lepas! Apa pun yang terjadi malam ini… kita naik berenam, turun harus utuh berenam!\"",
       "choices": [
         {
@@ -610,27 +908,33 @@
       "chapter": "Bab 9",
       "location": "Bab 9 • Sumpah Terucap",
       "speaker": "Tim Tapak Sabana",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "badai_es",
+        "fogDensity": 0.70,
+        "rainIntensity": 0.95,
+        "windIntensity": 0.90,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.72,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Nadia, Bagas, dan Fajar menyahut serentak dengan suara pecah. \"Utuh berenam!\"\n\nLalu dari urutan #5, suara serak yang dingin ikut menutup kalimat itu paling terakhir—terlalu tenang di tengah terpaan angin: \"…Utuh berenam.\"\n\nSebagai eks-Mapala, bulu kudukku langsung berdiri. Di Lawu, kalimat itu bukan sekadar motivasi. Itu supata.",
       "choices": [
         {
           "label": "Teriak menghentikan & coba ralat sumpah itu",
-          "effects": {
-            "tekanan_mental_delta": 12
-          },
+          "effects": { "tekanan_mental_delta": 12 },
           "next": "b9_03"
         },
         {
           "label": "Ikut mengucap dalam hati supaya tim kembali tenang",
-          "effects": {
-            "tekanan_mental_delta": 16
-          },
+          "effects": { "tekanan_mental_delta": 16 },
           "next": "b9_03"
         },
         {
           "label": "Diam & simpan peringatan itu sendiri",
-          "effects": {
-            "tekanan_mental_delta": 10
-          },
+          "effects": { "tekanan_mental_delta": 10 },
           "next": "b9_03"
         }
       ]
@@ -639,6 +943,20 @@
       "chapter": "Bab 9",
       "location": "Bab 9 • Hening yang Janggal",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.62,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.08,
+        "sfx": "storm_cut_silence",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Tiga detik setelah kalimat itu selesai, badai di atas Bulak Peperangan berhenti total. Nggak mereda perlahan—benar-benar terpotong seperti tombol dimatikan.\n\nKabut di atas kepala masih melayang tanpa gerak. Tim menarik napas lega dan langsung bangkit meneruskan langkah.\n\nHanya aku yang merasa ada sesuatu yang baru saja mengangguk di belakang kami.",
       "choices": [
         {
@@ -652,6 +970,20 @@
       "chapter": "Bab 10",
       "location": "Bab 10 • Anomali Sweeper",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "fg": "fg/fg-ilalang-badai.webp",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.60,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.06,
+        "wahyuBob": 0,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Kami kembali berjalan dalam satu garis lurus melewati jalur lumpur basah selepas Bulak Peperangan. Di depan mataku masih tampak lima punggung lengkap: Dimas, Nadia, Bagas, Fajar… dan jaket biru tua Wahyu paling dekat.\n\nTapi irama suara langkahnya aneh. Nggak ada lagi bunyi sol basah menghantam tanah. Bahu Wahyu juga nggak naik-turun mengikuti napas.",
       "choices": [
         {
@@ -665,13 +997,26 @@
       "chapter": "Bab 10",
       "location": "Bab 10 • Cek Jejak Lumpur (1/2)",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "insert": "insert/ins-jejak-5.webp",
+        "insertCaption": "Lumpur hitam mengilap di bawah sorot senter.",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.58,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.04,
+        "wahyuBob": 0,
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Senter putih memotong kabut rendah, menerangi permukaan lumpur hitam yang mengilap.\n\nSatu per satu aku mulai menghitung cetakan sol sepatu yang tertinggal:\n• Pasang #1: Sol lebar dalam — Bang Dimas.\n• Pasang #2: Ukuran paling kecil — Nadia.\n• Pasang #3: Tumit agak terseret — Bagas.",
       "choices": [
         {
           "label": "Geser senter lebih dekat untuk hitung sisanya",
-          "effects": {
-            "tekanan_mental_delta": 8
-          },
+          "effects": { "tekanan_mental_delta": 8 },
           "next": "b10_03"
         }
       ]
@@ -680,6 +1025,22 @@
       "chapter": "Bab 10",
       "location": "Bab 10 • Cek Jejak Lumpur (2/2)",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "insert": "insert/ins-jejak-5.webp",
+        "insertCaption": "Hanya LIMA pasang jejak kaki di lumpur basah.",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.58,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.12,
+        "wahyuBob": 0,
+        "sfx": "heartbeat_low",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "• Pasang #4: Sol miring kiri — Fajar.\n• Pasang #5: Cetakan paling baru… tepat di bawah sepatuku sendiri.\n\nAku mengarahkan ulang senter bolak-balik di antara lumpur licin di antara posisi Fajar dan kakiku. Kosong. Nggak ada cetakan sepatu kets rata milik Wahyu.\n\nLima punggung di depan. Aku di belakang. Enam orang. Tapi di lumpur basah ini hanya ada LIMA pasang jejak kaki.",
       "choices": [
         {
@@ -696,13 +1057,27 @@
       "chapter": "Bab 10",
       "location": "Bab 10 • CH 04 • 142.850 MHz",
       "speaker": "HT (Transmisi Tidak Dikenal)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.62,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.16,
+        "wahyuBob": 0,
+        "htActive": true,
+        "htGlow": "green",
+        "sfx": "ht_javanese_whisper",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Tepat saat leherku tegak menatap punggung jaket biru tua itu, HT di bahuku menyala hijau pekat.\n\nBukan suara Bang Dimas. Di balik desis statis tipis, terdengar bisikan Jawa rendah—sedekat napas di daun telinga:\n\n\"Siji, loro, telu, papat, lima… enem. Janji wis katulis.\"",
       "choices": [
         {
           "label": "Ambil keputusan terakhir sebagai Sweeper",
-          "effects": {
-            "tekanan_mental_delta": 6
-          },
+          "effects": { "tekanan_mental_delta": 6 },
           "next": "b10_05"
         }
       ]
@@ -711,27 +1086,37 @@
       "chapter": "Bab 10",
       "location": "Bab 10 • Klimaks Episode 1",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.64,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "flashlightShake": 0.22,
+        "wahyuBob": 0,
+        "htActive": true,
+        "htGlow": "green",
+        "sfx": "heartbeat_fast",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Jantungku menghantam dada. Di depan, empat punggung paling jauh terus melangkah tenang seolah nggak mendengar apa pun. Sosok #5 tepat di depanku berhenti setengah detik—lalu ikut melangkah lagi tanpa bunyi.\n\nSumpah sudah terucap. Hitungan sudah ditulis. Apa yang bakal lo lakuin sekarang?",
       "choices": [
         {
           "label": "Tekan HT & lapor ke Bang Dimas bahwa jejak cuma lima",
-          "effects": {
-            "pilihan_akhir": "konfirmasi_dimas"
-          },
+          "effects": { "pilihan_akhir": "konfirmasi_dimas" },
           "next": "ending_konfirmasi"
         },
         {
           "label": "Matikan HT, diam, & tetap jaga jarak di belakang jaket biru tua",
-          "effects": {
-            "pilihan_akhir": "diam_awasi"
-          },
+          "effects": { "pilihan_akhir": "diam_awasi" },
           "next": "ending_diam"
         },
         {
           "label": "Sorot senter langsung ke tengkuk sosok #5 & panggil nama Wahyu",
-          "effects": {
-            "pilihan_akhir": "sorot_wahyu"
-          },
+          "effects": { "pilihan_akhir": "sorot_wahyu" },
           "next": "ending_sorot"
         }
       ]
@@ -742,6 +1127,21 @@
       "ending_title": "Hitungan dari Ujung Depan",
       "location": "Akhir Episode 1 • Hitungan dari Ujung Depan",
       "speaker": "Bang Dimas (HT)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.68,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "wahyuBob": 0,
+        "htActive": true,
+        "htGlow": "green",
+        "sfx": "ht_static_end",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Aku menekan tombol PTT dengan jari dingin. \"Dim… cek formasi. Di lumpur cuma lima pasang.\"\n\nHening lama di balik desis statis. Lalu suara Bang Dimas turun terlalu pelan:\n\n\"Jangan ngaco, Ren. Gua hitung terus dari Bulak Peperangan… orang di belakang gua lengkap. Dan… siapa yang tadi jalan tepat di depan lo?\"\n\n— BERSAMBUNG KE EPISODE 2 —",
       "choices": [
         {
@@ -757,6 +1157,21 @@
       "ending_title": "Jaket yang Kering",
       "location": "Akhir Episode 1 • Jaket yang Kering",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "insert": "insert/ins-jaket-kering.webp",
+        "insertCaption": "Di tengah kabut basah pasca badai, jaket itu sepenuhnya kering.",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.66,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "wahyuBob": 0,
+        "sfx": "drone_cold",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu"]
+      },
       "text": "Aku memutar tombol HT sampai mati. Panik di tengah malam hanya akan membuat empat orang di depan hancur.\n\nDengan langkah tertahan, aku terus mengikuti punggung berjaket biru tua di depanku. Sampai sorot senterku naik sedikit mengenai pundaknya—dan napasku membeku.\n\nDi tengah kabut basah pasca badai ini, jaket itu sepenuhnya kering.\n\n— BERSAMBUNG KE EPISODE 2 —",
       "choices": [
         {
@@ -772,6 +1187,22 @@
       "ending_title": "Yang Menoleh",
       "location": "Akhir Episode 1 • Yang Menoleh",
       "speaker": "Bang Rendra (POV)",
+      "scene": {
+        "bg": "bg/bg-bulak-badai.webp",
+        "rear": "rear/rear-sabana-malam.webp",
+        "lightingMode": "sunyi_pasca_badai",
+        "fogDensity": 0.70,
+        "fogFreeze": true,
+        "rainIntensity": 0,
+        "windIntensity": 0,
+        "flashlightAllowed": true,
+        "flashlightFocus": "wahyu",
+        "flashlightShake": 0.20,
+        "wahyuBob": 0,
+        "farFade": true,
+        "sfx": "sting_turn",
+        "characters": ["dimas", "nadia", "bagas", "fajar", "wahyu_noleh"]
+      },
       "text": "\"Wahyu! Berhenti!\"\n\nSorot senterku menghantam tepat di tengkuk sosok #5. Empat bayangan di depannya terus berjalan ditelan kabut, nggak satu pun mendengar suaraku.\n\nSosok berjaket biru tua itu berhenti total. Nggak ada uap napas keluar dari samping pipinya. Pelan sekali… bahu kanannya mulai memutar ke arahku.\n\n— BERSAMBUNG KE EPISODE 2 —",
       "choices": [
         {
