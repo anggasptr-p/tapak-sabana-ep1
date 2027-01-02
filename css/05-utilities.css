@@ -1,4 +1,4 @@
-/* css/05-utilities.css — Modal, Responsive HP Landscape, Portrait Guard & A11y */
+/* css/05-utilities.css — Modal, Responsive Gameplay HP, Portrait Guard & A11y */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -69,15 +69,16 @@
   }
 }
 
-/* --- Mode HP Landscape Pendek (360-440px tinggi, Vivo Y12) --- */
+/* --- Mode HP Landscape Pendek (Gameplay) --- */
 @media (max-height: 440px) {
   .dialogue-box {
     padding: 7px 10px 8px;
+    min-height: 66px;
     max-height: 34vh;
   }
   .dialogue-text {
-    font-size: 14px;
-    line-height: 1.36;
+    font-size: 14.5px;
+    line-height: 1.38;
   }
   .choice-btn {
     padding: 6px 9px;
@@ -89,30 +90,6 @@
   .hud-location {
     max-width: 38vw;
     font-size: 11.5px;
-  }
-  .intro-sidebar {
-    padding: 8px 10px;
-    gap: 6px;
-  }
-  .intro-group-title {
-    font-size: 13px;
-  }
-  .intro-hook {
-    font-size: 13.5px;
-    padding: 6px 9px;
-  }
-  .intro-side-actions .btn-primary,
-  .intro-side-actions .btn-ghost {
-    padding: 7px 12px;
-    font-size: 11px;
-  }
-  .chat-bubble {
-    font-size: 11.5px;
-    padding: 5px 8px;
-  }
-  .typing-indicator {
-    font-size: 9.5px;
-    padding: 4px 8px;
   }
 }
 

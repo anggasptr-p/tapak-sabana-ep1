@@ -10,6 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="data:," />
   <link rel="manifest" href="./manifest.json" />
   <title>Tapak Sabana: Sumpah di Kaki Lawu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,44 +44,67 @@
       <div class="lobby-actions">
         <button id="btn-start" class="btn-primary" type="button" disabled>Memuat...</button>
         <button id="btn-continue" class="btn-ghost" type="button" hidden>Lanjut Save</button>
+        <button id="btn-replay-intro" class="btn-ghost" type="button">Putar Ulang Intro</button>
       </div>
       <div id="lobby-endings" class="lobby-endings">Ending terbuka: 0 / 4</div>
     </div>
   </section>
 
-  <!-- Screen 2: Intro Chat 2 Kolom (Compact Landscape) -->
+  <!-- Screen 2: Intro Grup Chat (Berframe Responsif) -->
   <section id="screen-intro" class="screen" aria-label="Intro Grup Chat">
     <aside class="intro-sidebar">
-      <div>
+      <div class="intro-side-info">
         <div id="intro-channel" class="intro-channel"></div>
         <h2 id="intro-title" class="intro-group-title"></h2>
         <p id="intro-subtitle" class="intro-group-sub"></p>
         <span id="intro-quota" class="intro-quota"></span>
       </div>
-      <p id="intro-hook" class="intro-hook"></p>
       <div class="intro-side-actions">
-        <button id="btn-intro-next" class="btn-primary" type="button">Lanjut ke Bab 1</button>
+        <button id="btn-intro-next" class="btn-primary" type="button">Lanjut</button>
         <button id="btn-intro-skip" class="btn-ghost" type="button">Skip Chat</button>
       </div>
     </aside>
+
     <main class="intro-main">
-      <div class="intro-topbar">
-        <div id="intro-date" class="intro-date-bar"></div>
-        <div class="intro-meta-right">
-          <span id="intro-progress" class="intro-progress">0 / 0</span>
-          <button
-            id="btn-intro-speed"
-            class="intro-speed-btn"
-            type="button"
-            aria-label="Ubah kecepatan pesan intro"
-          >1x</button>
+      <div class="chat-frame" role="region" aria-label="Jendela Grup Chat">
+        <div class="chat-frame-header">
+          <div class="chat-frame-title">
+            <div id="intro-date" class="intro-date-bar"></div>
+          </div>
+          <div class="intro-meta-right">
+            <span id="intro-progress" class="intro-progress">0 / 0</span>
+            <button
+              id="btn-intro-replay"
+              class="intro-tool-btn"
+              type="button"
+              title="Putar ulang pesan dari awal"
+              aria-label="Putar ulang pesan intro"
+            >↻</button>
+            <button
+              id="btn-intro-speed"
+              class="intro-tool-btn"
+              type="button"
+              aria-label="Ubah kecepatan pesan intro"
+            >1x</button>
+          </div>
         </div>
+        <div id="intro-messages" class="intro-messages scrollable-ui"></div>
       </div>
-      <div id="intro-messages" class="intro-messages scrollable-ui"></div>
     </main>
   </section>
 
-  <!-- Screen 3: HUD Gameplay -->
+  <!-- Screen 3: Opening Iconic Quote (Terpisah dari Chat) -->
+  <section id="screen-opening" class="screen" aria-label="Pembukaan">
+    <div class="opening-inner">
+      <div id="opening-eyebrow" class="opening-eyebrow">CH 04 • 142.850 MHz</div>
+      <div id="opening-lines" class="opening-lines" aria-live="polite"></div>
+      <div class="opening-actions">
+        <button id="btn-opening-next" class="btn-primary" type="button">Masuk ke Malam H-1</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 4: HUD Gameplay -->
   <div id="game-hud" class="hud-layer" hidden>
     <header class="hud-topbar">
       <div class="hud-status-group">

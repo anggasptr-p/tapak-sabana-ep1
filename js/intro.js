@@ -1,4 +1,4 @@
-// js/intro.js — Controller Intro Grup Chat (typing indicator + toggle 1x / 2.5x)
+// js/intro.js — Controller Intro Grup Chat + Scene Opening Iconic
 const SPEEDS = [1, 2.5];
 
 export function createIntroController(options = {}) {
@@ -7,11 +7,11 @@ export function createIntroController(options = {}) {
     titleEl = null,
     subtitleEl = null,
     quotaEl = null,
-    hookEl = null,
     dateEl = null,
     progressEl = null,
     messagesEl = null,
     speedBtn = null,
+    replayBtn = null,
     onPing = () => {},
     onInteract = () => {}
   } = options;
@@ -20,6 +20,8 @@ export function createIntroController(options = {}) {
   let speed = SPEEDS[0];
   let messages = [];
   let colorMap = {};
+  let lastIntro = {};
+  let lastCharacters = [];
   let index = 0;
   let phase = 'idle'; // 'idle' | 'gap' | 'typing' | 'done'
 
@@ -45,7 +47,7 @@ export function createIntroController(options = {}) {
   function scrollToBottom(force = false) {
     if (!messagesEl) return;
     const dist = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight;
-    if (force || dist < 110) {
+    if (force || dist < 120) {
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
   }
@@ -193,20 +195,21 @@ export function createIntroController(options = {}) {
 
   function start(intro = {}, characters = []) {
     stop();
+    lastIntro = intro || {};
+    lastCharacters = Array.isArray(characters) ? characters : [];
 
-    if (channelEl) channelEl.textContent = intro.channel || '';
-    if (titleEl) titleEl.textContent = intro.chatTitle || '';
-    if (subtitleEl) subtitleEl.textContent = intro.chatSubtitle || '';
-    if (quotaEl) quotaEl.textContent = intro.quotaLabel || '';
-    if (hookEl) hookEl.textContent = intro.hook || '';
-    if (dateEl) dateEl.textContent = intro.dateLabel || '';
+    if (channelEl) channelEl.textContent = lastIntro.channel || '';
+    if (titleEl) titleEl.textContent = lastIntro.chatTitle || '';
+    if (subtitleEl) subtitleEl.textContent = lastIntro.chatSubtitle || '';
+    if (quotaEl) quotaEl.textContent = lastIntro.quotaLabel || '';
+    if (dateEl) dateEl.textContent = lastIntro.dateLabel || '';
 
     colorMap = {};
-    (characters || []).forEach((c) => {
+    lastCharacters.forEach((c) => {
       colorMap[c.id] = c.color;
     });
 
-    messages = Array.isArray(intro.messages) ? intro.messages : [];
+    messages = Array.isArray(lastIntro.messages) ? lastIntro.messages : [];
     index = 0;
 
     if (messagesEl) messagesEl.innerHTML = '';
@@ -220,11 +223,121 @@ export function createIntroController(options = {}) {
 
     phase = 'gap';
     syncProgress();
-    scheduleStep(200);
+    scheduleStep(220);
+  }
+
+  function replay() {
+    onInteract();
+    start(lastIntro, lastCharacters);
   }
 
   speedBtn?.addEventListener('click', toggleSpeed);
+  replayBtn?.addEventListener('click', replay);
   syncSpeedUi();
 
-  return { start, stop, toggleSpeed };
+  return { start, replay, stop, toggleSpeed };
+}
+
+// --- Controller Scene Opening Iconic (muncul baris per baris, manual lanjut) ---
+export function createOpeningController(options = {}) {
+  const { eyebrowEl = null, linesEl = null, nextBtn = null } = options;
+
+  let timer = null;
+  let lineNodes = [];
+  let shownCount = 0;
+  let allRevealed = false;
+
+  function clearTimer() {
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }
+
+  function markReady() {
+    allRevealed = true;
+    nextBtn?.classList.add('is-ready');
+  }
+
+  function scheduleNext(delayMs) {
+    clearTimer();
+    timer = setTimeout(() => {
+      timer = null;
+      if (document.hidden) {
+        scheduleNext(200);
+        return;
+      }
+      if (shownCount < lineNodes.length) {
+        lineNodes[shownCount].classList.add('is-shown');
+        shownCount += 1;
+      }
+      if (shownCount < lineNodes.length) {
+        scheduleNext(1150);
+      } else {
+        markReady();
+      }
+    }, delayMs);
+  }
+
+  function resolveLines(intro = {}) {
+    if (Array.isArray(intro.opening?.lines) && intro.opening.lines.length > 0) {
+      return intro.opening.lines;
+    }
+    const raw = String(intro.hook || '').trim();
+    if (!raw) {
+      return ['Di Lawu, jangan mengeluh.', 'Jangan mengucap sumpah.'];
+    }
+    return raw.split(/(?<=[.!?])\s+/).filter(Boolean);
+  }
+
+  function start(intro = {}) {
+    stop();
+    if (eyebrowEl) {
+      eyebrowEl.textContent = intro.opening?.eyebrow || intro.channel || 'CH 04 • 142.850 MHz';
+    }
+    if (nextBtn) {
+      nextBtn.textContent = intro.opening?.cta || 'Masuk ke Malam H-1';
+      nextBtn.classList.remove('is-ready');
+    }
+
+    const lines = resolveLines(intro);
+    lineNodes = [];
+    shownCount = 0;
+    allRevealed = false;
+
+    if (linesEl) {
+      linesEl.innerHTML = '';
+      lines.forEach((txt) => {
+        const p = document.createElement('p');
+        p.className = 'opening-line';
+        p.textContent = txt;
+        linesEl.appendChild(p);
+        lineNodes.push(p);
+      });
+    }
+
+    if (lineNodes.length === 0) {
+      markReady();
+      return;
+    }
+    scheduleNext(220);
+  }
+
+  function revealAll() {
+    clearTimer();
+    lineNodes.forEach((node) => node.classList.add('is-shown'));
+    shownCount = lineNodes.length;
+    markReady();
+  }
+
+  function stop() {
+    clearTimer();
+  }
+
+  return {
+    start,
+    revealAll,
+    stop,
+    isAllRevealed: () => allRevealed
+  };
 }

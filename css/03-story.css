@@ -6,7 +6,7 @@
   transform: translateX(-50%);
   z-index: 18;
   margin: 0;
-  padding: 6px;
+  padding: 6px 8px;
   border-radius: 3px;
   border: 1px solid var(--line-strong);
   background: rgba(6, 8, 11, 0.90);
@@ -29,6 +29,10 @@
   max-height: 36vh;
   border-radius: 2px;
   object-fit: cover;
+}
+
+.insert-overlay img[hidden] {
+  display: none;
 }
 
 .insert-overlay figcaption {
@@ -130,11 +134,18 @@ body[data-input="touch"] .choice-key {
 .dialogue-box {
   background: var(--surface-ink);
   border: 1px solid var(--line-dim);
-  border-left: 3px solid var(--accent-blood);
+  border-left: 3px solid var(--speaker-color, var(--accent-blood));
   border-radius: 2px;
   padding: 10px 14px 12px;
+  min-height: 82px;
   max-height: 36vh;
   cursor: pointer;
+  transition: opacity 150ms ease, border-color 180ms ease;
+}
+
+.dialogue-box.is-pausing .dialogue-head,
+.dialogue-box.is-pausing .dialogue-text {
+  opacity: 0;
 }
 
 .dialogue-head {
@@ -143,6 +154,7 @@ body[data-input="touch"] .choice-key {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 4px;
+  transition: opacity 140ms ease;
 }
 
 .dialogue-speaker {
@@ -151,7 +163,29 @@ body[data-input="touch"] .choice-key {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-blood-txt);
+  color: var(--speaker-color, var(--accent-blood-txt));
+}
+
+.dialogue-box[data-kind="narasi"] {
+  border-left-color: rgba(152, 164, 176, 0.45);
+}
+
+.dialogue-box[data-kind="narasi"] .dialogue-speaker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.dialogue-box[data-kind="narasi"] .dialogue-text {
+  font-style: italic;
+  color: #d9d1c5;
+}
+
+.dialogue-box[data-kind="ht"] .dialogue-speaker,
+.dialogue-box[data-kind="system"] .dialogue-speaker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
 }
 
 .dialogue-next-cue {
@@ -159,6 +193,7 @@ body[data-input="touch"] .choice-key {
   font-size: 9.5px;
   letter-spacing: 0.08em;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .dialogue-text {
@@ -169,4 +204,5 @@ body[data-input="touch"] .choice-key {
   line-height: 1.5;
   color: #ede6da;
   white-space: pre-line;
+  transition: opacity 140ms ease;
 }
