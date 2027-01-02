@@ -12,7 +12,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Tapak Sabana: Sumpah di Kaki Lawu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  />
+  <link rel="stylesheet" href="./css/00-tokens.css" />
+  <link rel="stylesheet" href="./css/01-intro.css" />
+  <link rel="stylesheet" href="./css/02-lobby.css" />
+  <link rel="stylesheet" href="./css/03-story.css" />
   <link rel="stylesheet" href="./css/04-hud.css" />
+  <link rel="stylesheet" href="./css/05-utilities.css" />
 </head>
 <body>
   <!-- Stage Canvas 2.5D -->
@@ -53,7 +64,18 @@
       </div>
     </aside>
     <main class="intro-main">
-      <div id="intro-date" class="intro-date-bar"></div>
+      <div class="intro-topbar">
+        <div id="intro-date" class="intro-date-bar"></div>
+        <div class="intro-meta-right">
+          <span id="intro-progress" class="intro-progress">0 / 0</span>
+          <button
+            id="btn-intro-speed"
+            class="intro-speed-btn"
+            type="button"
+            aria-label="Ubah kecepatan pesan intro"
+          >1x</button>
+        </div>
+      </div>
       <div id="intro-messages" class="intro-messages scrollable-ui"></div>
     </main>
   </section>

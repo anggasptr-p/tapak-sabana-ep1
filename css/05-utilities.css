@@ -1,215 +1,146 @@
-/* =========================================================
-   05-UTILITIES.CSS — NOSCRIPT, KEYFRAMES, MEDIA, & .hidden
-   WAJIB di-load paling terakhir di <head>
-   ========================================================= */
-
-.noscript-box {
+/* css/05-utilities.css — Modal, Responsive HP Landscape, Portrait Guard & A11y */
+.modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--z-noscript);
-  display: flex;
+  z-index: 60;
+  background: rgba(4, 6, 9, 0.86);
+  display: none;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 24px;
-  background: var(--bg-malam);
-  color: var(--senter);
-  line-height: 1.6;
+  padding: 16px;
 }
 
-/* === ANIMASI RINGAN (OPACITY & TRANSFORM SAJA) === */
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.modal-overlay.is-open {
+  display: flex;
 }
 
-@keyframes hookFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.modal-card {
+  width: min(560px, 92vw);
+  max-height: 84dvh;
+  background: #0a0e13;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-@keyframes softPulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-dim);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-@keyframes breathingPulse {
-  0%, 100% { opacity: 0.56; }
-  50% { opacity: 0.84; }
+.modal-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
 }
 
-@keyframes slowZoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.06); }
+.log-entry {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-horror);
+  font-size: 15px;
+  line-height: 1.42;
 }
 
-@keyframes endingEmberGlow {
-  0%, 100% {
-    opacity: 0.48;
-    transform: scale(0.97);
-  }
-  50% {
-    opacity: 0.98;
-    transform: scale(1.03);
-  }
+.log-entry strong {
+  font-family: var(--font-display);
+  color: var(--accent-blood-txt);
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
 }
 
-@keyframes waTypingDot {
-  0%, 60%, 100% {
-    opacity: 0.35;
-    transform: translateY(0);
-  }
-  30% {
-    opacity: 1;
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes glitchShake {
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  50% { transform: translateX(3px); }
-  75% { transform: translateX(-1px); }
-  100% { transform: translateX(0); }
-}
-
-/* === RESPONSIF HP POTRET (VIVO Y12) === */
-@media (max-width: 520px) {
-  .intro-layer.is-stage-wa {
-    padding:
-      var(--safe-top)
-      var(--safe-right)
-      var(--safe-bottom)
-      var(--safe-left);
-  }
-
-  .ios-wa-phone {
-    max-width: 100%;
-    max-height: 100%;
-    border: none;
-    border-radius: 0;
-  }
-
-  .panel {
-    padding: 20px 16px;
-  }
-
-  .story-panel {
-    padding: 14px;
-    max-height: 55dvh;
-  }
-
-  .intro-hook {
-    font-size: clamp(1.28rem, 5.5vw, 1.62rem);
-    line-height: 1.65;
-  }
-
-  .intro-brand {
-    font-size: 1.68rem;
-    letter-spacing: 0.16em;
-  }
-
-  .hud-badge {
-    font-size: 0.64rem;
-    padding: 5px 8px;
-  }
-
-  .hud-mental .meter-track {
-    width: 38px;
-  }
-
-  .hud-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
-
-  .hud-spacer {
+/* --- Hide Hint Keyboard di Layar Laptop Tanggung --- */
+@media (max-width: 1120px) {
+  .kbd-hint {
     display: none;
   }
-
-  .hud-walk-btn {
-    min-width: 108px;
-    padding: 12px 22px;
-  }
-
-  .hud-icon-btn {
-    width: 50px;
-    height: 50px;
-  }
 }
 
-/* === RESPONSIF LANSKAP PENDEK === */
-@media (max-height: 520px) {
-  .intro-ht {
-    min-height: 76dvh;
+/* --- Mode HP Landscape Pendek (360-440px tinggi, Vivo Y12) --- */
+@media (max-height: 440px) {
+  .dialogue-box {
+    padding: 7px 10px 8px;
+    max-height: 34vh;
   }
-
-  .ios-statusbar,
-  .ios-homebar {
+  .dialogue-text {
+    font-size: 14px;
+    line-height: 1.36;
+  }
+  .choice-btn {
+    padding: 6px 9px;
+    font-size: 13.5px;
+  }
+  .hud-mental {
     display: none;
   }
-
-  .ios-wa-phone {
-    max-height: 100%;
-    border-radius: 14px;
+  .hud-location {
+    max-width: 38vw;
+    font-size: 11.5px;
   }
-
-  .story-panel {
-    max-height: 62dvh;
-  }
-
-  .lobby-content {
-    padding:
-      calc(14px + var(--safe-top))
-      20px
-      calc(12px + var(--safe-bottom))
-      20px;
+  .intro-sidebar {
+    padding: 8px 10px;
     gap: 6px;
   }
-
-  .lobby-header {
-    margin-top: 0;
+  .intro-group-title {
+    font-size: 13px;
   }
-
-  .lobby-title::after {
-    margin-top: 6px;
+  .intro-hook {
+    font-size: 13.5px;
+    padding: 6px 9px;
   }
-
-  .lobby-warning-quote {
-    margin: 2px 0;
-    font-size: 0.9rem;
+  .intro-side-actions .btn-primary,
+  .intro-side-actions .btn-ghost {
+    padding: 7px 12px;
+    font-size: 11px;
   }
-
-  .lobby-menu-panel {
-    margin-bottom: 4px;
-    gap: 4px;
+  .chat-bubble {
+    font-size: 11.5px;
+    padding: 5px 8px;
   }
-
-  .btn-primary-horror {
-    min-height: 50px;
-    padding: 12px 30px;
-  }
-
-  .btn-secondary-horror {
-    min-height: 44px;
-    padding: 10px 26px;
+  .typing-indicator {
+    font-size: 9.5px;
+    padding: 4px 8px;
   }
 }
 
-/* === REDUCED MOTION === */
+/* --- Guard Khusus HP Portrait --- */
+.rotate-guard {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  .rotate-guard {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg-void);
+    color: var(--text-main);
+    font-family: var(--font-horror);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -218,9 +149,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* === UTILITY PENUTUP (WAJIB DI PALING BAWAH) === */
-.hidden {
-  display: none !important;
 }

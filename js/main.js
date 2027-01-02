@@ -1,11 +1,30 @@
-// js/main.js — Bootstrap Tapak Sabana Ep. 1 (Patched)
+// js/main.js — Bootstrap Tapak Sabana Ep. 1
 import { enterImmersiveMode, toggleFullscreen, bindFullscreenState } from './display.js';
 import { createInputController } from './input.js';
 import { createSceneRenderer } from './renderer.js';
+import { createIntroController } from './intro.js';
+import {
+  unlockAudio,
+  setMuted,
+  playVoiceBlip,
+  playChatPing,
+  playHTStaticBurst,
+  playHTBeep,
+  playLowDronePulse
+} from './audio.js';
 
 const SAVE_KEY = 'tapak_sabana_ep1_save_v1';
 const ENDINGS_KEY = 'tapak_sabana_ep1_endings_v1';
 const TOTAL_ENDINGS = 4;
+
+const LOBBY_SCENE = {
+  lightingMode: 'lobby',
+  fogDensity: 0.56,
+  rainIntensity: 0,
+  windIntensity: 0.16,
+  flashlightAllowed: true,
+  characters: ['dimas', 'nadia', 'bagas', 'fajar', 'wahyu']
+};
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,7 +38,6 @@ let flashlightState = false;
 let fullText = '';
 let typedLen = 0;
 let typeTimer = null;
-let introTimers = [];
 let pauseOpen = false;
 let logOpen = false;
 
@@ -93,11 +111,68 @@ function setFlashlight(val) {
   input.setFlashlight(flashlightState);
 }
 
+function speakerToVoiceId(speaker = '') {
+  const s = speaker.toLowerCase();
+  if (s.includes('dimas')) return 'dimas';
+  if (s.includes('nadia')) return 'nadia';
+  if (s.includes('bagas')) return 'bagas';
+  if (s.includes('fajar')) return 'fajar';
+  if (s.includes('wahyu')) return 'wahyu';
+  if (s.includes('ht')) return 'ht';
+  return 'rendra';
+}
+
+function playSceneSfx(sfxKey) {
+  if (!sfxKey || muted) return;
+  switch (sfxKey) {
+    case 'ht_static_short':
+      playHTStaticBurst(0.22);
+      break;
+    case 'ht_static_loop':
+      playHTStaticBurst(0.45);
+      break;
+    case 'ht_static_end':
+      playHTStaticBurst(0.5);
+      break;
+    case 'ht_beep_once':
+      playHTBeep();
+      break;
+    case 'ht_javanese_whisper':
+      playHTStaticBurst(0.32);
+      setTimeout(() => playLowDronePulse(), 140);
+      break;
+    case 'whisper_behind':
+    case 'drone_cold':
+    case 'heartbeat_low':
+      playLowDronePulse();
+      break;
+    case 'heartbeat_fast':
+      playLowDronePulse();
+      setTimeout(() => playLowDronePulse(), 380);
+      break;
+    case 'wind_neck':
+    case 'wind_open_rise':
+    case 'storm_loop':
+      playHTStaticBurst(0.42);
+      break;
+    case 'storm_peak':
+    case 'sting_turn':
+      playLowDronePulse();
+      playHTStaticBurst(0.38);
+      break;
+    case 'storm_cut_silence':
+      playHTStaticBurst(0.06);
+      break;
+    default:
+      break;
+  }
+}
+
 function toggleMute() {
   muted = !muted;
+  setMuted(muted);
   $('btn-mute').classList.toggle('is-active', muted);
   $('btn-mute').textContent = muted ? 'OFF' : 'SFX';
-  // Hook audio.setMuted(muted) di sini saat js/audio.js sudah dipasang
 }
 
 function showScreen(name) {
@@ -112,6 +187,20 @@ const renderer = createSceneRenderer($('scene-canvas'), {
   maxDpr: 1.25
 });
 
+const introController = createIntroController({
+  channelEl: $('intro-channel'),
+  titleEl: $('intro-title'),
+  subtitleEl: $('intro-subtitle'),
+  quotaEl: $('intro-quota'),
+  hookEl: $('intro-hook'),
+  dateEl: $('intro-date'),
+  progressEl: $('intro-progress'),
+  messagesEl: $('intro-messages'),
+  speedBtn: $('btn-intro-speed'),
+  onPing: playChatPing,
+  onInteract: unlockAudio
+});
+
 const input = createInputController({
   dragArea: $('scene-canvas'),
   buttons: {
@@ -120,11 +209,15 @@ const input = createInputController({
     flashlight: $('btn-flashlight'),
     advance: $('btn-advance')
   },
-  onAdvance: () => handleAdvance(),
+  onAdvance: () => {
+    unlockAudio();
+    handleAdvance();
+  },
   onToggleFlashlight: (val) => {
+    unlockAudio();
     flashlightState = Boolean(val);
+    playHTStaticBurst(0.06);
     persistSave();
-    // Hook audio.playClick() di sini saat js/audio.js sudah dipasang
   },
   onChoice: (idx) => {
     const node = story?.nodes?.[currentNodeId];
@@ -228,6 +321,7 @@ function renderChoices(node) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'choice-btn';
+    if (currentNodeId === 'b10_05') btn.classList.add('is-ending');
 
     const keySpan = document.createElement('span');
     keySpan.className = 'choice-key';
@@ -238,13 +332,16 @@ function renderChoices(node) {
 
     btn.appendChild(keySpan);
     btn.appendChild(labelSpan);
-    btn.addEventListener('click', () => pickChoice(ch));
+    btn.addEventListener('click', () => {
+      unlockAudio();
+      pickChoice(ch);
+    });
     panel.appendChild(btn);
   });
 }
 
 function returnToLobby() {
-  clearIntroTimers();
+  introController.stop();
   clearTypewriter();
   clearInsert();
   setPauseOpen(false);
@@ -252,6 +349,7 @@ function returnToLobby() {
   currentNodeId = null;
   setFlashlight(false);
   input.setChoiceOpen(false);
+  renderer.setScene(LOBBY_SCENE);
   showScreen('lobby');
   updateEndingsLabel();
   syncContinueButton();
@@ -272,6 +370,7 @@ function goToNode(nodeId) {
   renderer.setScene(scene);
   renderer.preloadChapterAssets(story, nodeId);
   if (scene.flashlightAutoOn) setFlashlight(true);
+  if (scene.sfx) playSceneSfx(scene.sfx);
 
   $('hud-location').textContent = node.location || node.chapter || '';
   $('dialogue-speaker').textContent = node.speaker || '';
@@ -304,6 +403,7 @@ function goToNode(nodeId) {
   clearTypewriter();
   fullText = node.text || '';
   typedLen = 0;
+  const voiceId = speakerToVoiceId(node.speaker);
   $('dialogue-box').scrollTop = 0;
   $('dialogue-text').textContent = '';
   $('choice-panel').classList.add('is-hidden');
@@ -319,6 +419,10 @@ function goToNode(nodeId) {
       renderChoices(node);
     } else {
       $('dialogue-text').textContent = fullText.slice(0, typedLen);
+      const ch = fullText[typedLen - 1];
+      if (ch && !/\s/.test(ch) && typedLen % 6 === 0) {
+        playVoiceBlip(voiceId);
+      }
     }
   }, 18);
 }
@@ -349,51 +453,10 @@ function pickChoice(choice) {
   goToNode(choice.next);
 }
 
-function clearIntroTimers() {
-  introTimers.forEach(clearTimeout);
-  introTimers = [];
-}
-
-function startIntroChat() {
-  clearIntroTimers();
-  const intro = story.intro;
-  $('intro-channel').textContent = intro.channel || '';
-  $('intro-title').textContent = intro.chatTitle || '';
-  $('intro-subtitle').textContent = intro.chatSubtitle || '';
-  $('intro-quota').textContent = intro.quotaLabel || '';
-  $('intro-hook').textContent = intro.hook || '';
-  $('intro-date').textContent = intro.dateLabel || '';
-
-  const wrap = $('intro-messages');
-  wrap.innerHTML = '';
-
-  const colorMap = {};
-  (story.characters || []).forEach((c) => {
-    colorMap[c.id] = c.color;
-  });
-
-  let delay = 200;
-  (intro.messages || []).forEach((m) => {
-    const t = setTimeout(() => {
-      const bubble = document.createElement('div');
-      bubble.className = `chat-bubble${m.speakerId === 'rendra' ? ' is-self' : ''}${m.flag ? ' is-flagged' : ''}`;
-      bubble.innerHTML =
-        `<div class="chat-meta">` +
-        `<span class="chat-sender" style="color:${colorMap[m.speakerId] || '#cbd5e1'}">${escapeHtml(m.sender)}</span>` +
-        `<span class="chat-time">${escapeHtml(m.time)}</span>` +
-        `</div>` +
-        `<div>${escapeHtml(m.text)}</div>`;
-      wrap.appendChild(bubble);
-      wrap.scrollTop = wrap.scrollHeight;
-    }, delay);
-    introTimers.push(t);
-    delay += Math.min((m.delayMs || 300) + (m.typingMs || 500) * 0.65, 950);
-  });
-}
-
 function beginNewGame() {
   if (!story) return;
-  clearIntroTimers();
+  unlockAudio();
+  introController.stop();
   setPauseOpen(false);
   setLogOpen(false);
   state = { ...(story.initial_state || {}) };
@@ -410,9 +473,11 @@ function bindUIEvents() {
 
   $('btn-start').addEventListener('click', async () => {
     if (!story) return;
+    unlockAudio();
+    playHTBeep();
     await enterImmersiveMode({ lockLandscape: true }).catch(() => {});
     showScreen('intro');
-    startIntroChat();
+    introController.start(story.intro || {}, story.characters || []);
   });
 
   $('btn-continue').addEventListener('click', async () => {
@@ -421,6 +486,7 @@ function bindUIEvents() {
       syncContinueButton();
       return;
     }
+    unlockAudio();
     await enterImmersiveMode({ lockLandscape: true }).catch(() => {});
     state = { ...(story.initial_state || {}), ...(saved.state || {}) };
     dialogLog = Array.isArray(saved.dialogLog) ? saved.dialogLog : [];
@@ -439,6 +505,7 @@ function bindUIEvents() {
   $('dialogue-box').addEventListener('click', () => {
     const sel = window.getSelection ? window.getSelection() : null;
     if (sel && sel.toString().length > 0) return;
+    unlockAudio();
     handleAdvance();
   });
 
@@ -464,7 +531,9 @@ function bindUIEvents() {
 async function init() {
   updateEndingsLabel();
   bindUIEvents();
+  renderer.setScene(LOBBY_SCENE);
   renderer.start(() => input.getState());
+  input.setBlocked(true);
 
   try {
     const res = await fetch('./data/story.json');
