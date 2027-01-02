@@ -503,6 +503,8 @@ function scheduleBeat(idx, pauseMs = 0) {
 function openIntro() {
   if (!story) return;
   openingController.stop();
+  const phoneTitle = $('intro-phone-title');
+  if (phoneTitle) phoneTitle.textContent = story.intro?.chatTitle || 'Tapak Sabana';
   showScreen('intro');
   introController.start(story.intro || {}, story.characters || []);
 }
@@ -631,13 +633,13 @@ function bindUIEvents() {
     $('btn-fs').classList.toggle('is-active', active);
   });
 
-  // Awal selalu lewat intro chat -> scene opening iconic -> Bab 0
+  // Urutan baru: Lobby -> Scene Opening Iconic -> Intro Chat iPhone -> Bab 0
   $('btn-start').addEventListener('click', async () => {
     if (!story) return;
     unlockAudio();
     playHTBeep();
     await enterImmersiveMode({ lockLandscape: true }).catch(() => {});
-    openIntro();
+    openOpening();
   });
 
   $('btn-replay-intro').addEventListener('click', async () => {
@@ -645,7 +647,7 @@ function bindUIEvents() {
     unlockAudio();
     playHTBeep();
     await enterImmersiveMode({ lockLandscape: true }).catch(() => {});
-    openIntro();
+    openOpening();
   });
 
   $('btn-continue').addEventListener('click', async () => {
@@ -669,27 +671,21 @@ function bindUIEvents() {
     goToNode(saved.currentNodeId);
   });
 
-  // Dari chat (baik lanjut maupun skip chat) tetap tampilkan scene opening iconic dulu
-  $('btn-intro-next').addEventListener('click', () => {
-    unlockAudio();
-    openOpening();
-  });
-  $('btn-intro-skip').addEventListener('click', () => {
-    unlockAudio();
-    openOpening();
-  });
+  // Dari Intro Chat (lanjut / skip) langsung masuk gameplay (Bab 0)
+  $('btn-intro-next').addEventListener('click', beginNewGame);
+  $('btn-intro-skip').addEventListener('click', beginNewGame);
 
-  // Interaksi manual pada scene opening iconic
+  // Dari Opening Iconic lanjut ke Intro Chat iPhone
   $('screen-opening').addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
     unlockAudio();
     if (!openingController.isAllRevealed()) openingController.revealAll();
-    else beginNewGame();
+    else openIntro();
   });
 
   $('btn-opening-next').addEventListener('click', () => {
     unlockAudio();
-    beginNewGame();
+    openIntro();
   });
 
   window.addEventListener('keydown', (e) => {
@@ -700,7 +696,7 @@ function bindUIEvents() {
       e.preventDefault();
       unlockAudio();
       if (!openingController.isAllRevealed()) openingController.revealAll();
-      else beginNewGame();
+      else openIntro();
     }
   });
 

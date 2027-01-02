@@ -1,8 +1,8 @@
-/* css/01-intro.css — Intro Grup Chat Berframe + Scene Opening Iconic */
+/* css/01-intro.css — Scene Opening Iconic + Intro Chat Frame iPhone */
 #screen-intro {
-  background: radial-gradient(circle at 60% 42%, #101720 0%, #05070a 78%);
+  background: radial-gradient(circle at 62% 45%, #121a24 0%, #05070a 76%);
   display: none;
-  grid-template-columns: minmax(195px, 27%) 1fr;
+  grid-template-columns: minmax(195px, 26%) 1fr;
   gap: 0;
 }
 
@@ -60,54 +60,231 @@
   gap: 7px;
 }
 
-/* --- Area Luar + Frame Chat ala HP/Messenger --- */
+/* --- Outer Shell iPhone Pro Titanium --- */
 .intro-main {
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
   min-height: 0;
-  padding: max(14px, env(safe-area-inset-top)) var(--safe-r) max(14px, env(safe-area-inset-bottom)) 14px;
+  padding: max(12px, env(safe-area-inset-top)) var(--safe-r) max(12px, env(safe-area-inset-bottom)) 16px;
+  overflow: hidden;
 }
 
-.chat-frame {
-  width: min(560px, 100%);
-  height: min(650px, 100%);
+.iphone-shell {
+  position: relative;
+  width: clamp(326px, 50vh, 392px);
+  height: min(740px, 100%);
+  max-width: 100%;
+  padding: 9px;
+  border-radius: 46px;
+  background: linear-gradient(145deg, #676b72 0%, #2a2d32 18%, #141619 52%, #3a3e44 82%, #5a5e65 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 0 2.5px #0d0f12,
+    0 28px 64px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+/* Tombol fisik samping */
+.hw-btn {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #63676e, #24272b 50%, #52565c);
+  pointer-events: none;
+}
+
+.hw-action   { left: -3px; top: 102px; height: 24px; }
+.hw-vol-up   { left: -3px; top: 146px; height: 46px; }
+.hw-vol-down { left: -3px; top: 204px; height: 46px; }
+.hw-power    { right: -3px; top: 168px; height: 64px; }
+
+.iphone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
   min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid rgba(232, 224, 210, 0.22);
-  background: #0b1218;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: 37px;
+  border: 2px solid #000000;
+  background: #0b141a;
 }
 
+/* --- Status Bar iOS + Dynamic Island --- */
+.ios-statusbar {
+  flex-shrink: 0;
+  position: relative;
+  height: 36px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #141c23;
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.ios-time {
+  letter-spacing: 0.02em;
+}
+
+.dynamic-island {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  transform: translateX(-50%);
+  width: 88px;
+  height: 22px;
+  border-radius: 999px;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.dynamic-island::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2c4a6b 0%, #09111a 60%, #000 100%);
+}
+
+.ios-indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Sinyal lemah: cuma 1 bar aktif di kaki Lawu */
+.ios-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 9px;
+}
+
+.ios-signal i {
+  display: block;
+  width: 2.2px;
+  border-radius: 1px;
+  background: rgba(241, 245, 249, 0.25);
+}
+
+.ios-signal i:nth-child(1) { height: 3px; background: #f1f5f9; }
+.ios-signal i:nth-child(2) { height: 5px; }
+.ios-signal i:nth-child(3) { height: 7px; }
+.ios-signal i:nth-child(4) { height: 9px; }
+
+.ios-net {
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(241, 245, 249, 0.78);
+}
+
+.ios-battery {
+  position: relative;
+  width: 20px;
+  height: 10px;
+  padding: 1.5px;
+  border-radius: 3px;
+  border: 1px solid rgba(241, 245, 249, 0.65);
+}
+
+.ios-battery::after {
+  content: "";
+  position: absolute;
+  right: -2.5px;
+  top: 2.5px;
+  width: 1.5px;
+  height: 3.5px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(241, 245, 249, 0.6);
+}
+
+.ios-battery span {
+  display: block;
+  width: 28%;
+  height: 100%;
+  border-radius: 1px;
+  background: #e35d5b;
+}
+
+/* --- Header Grup Ala WhatsApp iOS Dark Mode --- */
 .chat-frame-header {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 9px 12px;
+  gap: 6px;
+  padding: 7px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: #080e14;
+  background: #141c23;
 }
 
 .chat-frame-title {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex: 1;
+}
+
+.wa-back {
+  color: #53bdeb;
+  font-size: 20px;
+  line-height: 1;
+  margin-top: -2px;
+  user-select: none;
+}
+
+.wa-avatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #5e2020, #1f2e38);
+  border: 1px solid rgba(232, 224, 210, 0.25);
+  color: var(--text-bone);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.wa-heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wa-group-name {
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #eef2f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .intro-date-bar {
   min-width: 0;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-size: 9px;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -117,30 +294,30 @@
 .intro-meta-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .intro-progress {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   color: var(--text-muted);
   white-space: nowrap;
-  margin-right: 2px;
+  margin-right: 1px;
 }
 
 .intro-tool-btn {
   appearance: none;
   cursor: pointer;
-  min-width: 34px;
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 4px;
-  border: 1px solid var(--line-strong);
-  background: rgba(12, 16, 22, 0.92);
+  min-width: 28px;
+  height: 25px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 224, 210, 0.24);
+  background: rgba(11, 18, 24, 0.9);
   color: var(--text-main);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   touch-action: manipulation;
   transition: border-color 110ms ease, background 110ms ease, color 110ms ease;
@@ -152,48 +329,56 @@
 
 .intro-tool-btn.is-active {
   border-color: var(--accent-amber);
-  background: rgba(212, 180, 140, 0.16);
+  background: rgba(212, 180, 140, 0.18);
   color: var(--accent-amber);
 }
 
+/* --- Area Pesan + Wallpaper Dark Doodle Tipis (Inline SVG) --- */
 .intro-messages {
   flex: 1;
   min-height: 0;
-  padding: 12px 12px 16px;
+  padding: 12px 10px 14px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
+  background-color: #0b141a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e9edef' stroke-opacity='0.045' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 32l12-18 8 11 6-8 10 15z'/%3E%3Ccircle cx='88' cy='24' r='9'/%3E%3Cpath d='M88 15v18M79 24h18'/%3E%3Cpath d='M22 76c0-8 14-8 14 0 0 6-7 10-7 14 0-4-7-8-7-14z'/%3E%3Cpath d='M68 78c6-10 18-10 24 0'/%3E%3Cpath d='M73 84c4-6 10-6 14 0'/%3E%3Ccircle cx='80' cy='90' r='1.5'/%3E%3Cpath d='M48 54l4 4-4 4-4-4z'/%3E%3Cpath d='M104 60l6 6M110 60l-6 6'/%3E%3Cpath d='M14 104h22'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
 }
 
 .chat-bubble {
   max-width: 86%;
-  padding: 8px 11px;
-  border-radius: 8px;
-  background: #161f28;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  font-size: 14px;
-  line-height: 1.44;
+  padding: 7px 10px 8px;
+  border-radius: 10px;
+  border-top-left-radius: 2px;
+  background: #202c33;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
+  font-size: 13px;
+  line-height: 1.42;
+  color: #e9edef;
   align-self: flex-start;
   animation: slowFadeIn 0.2s ease;
 }
 
 .chat-bubble.is-self {
   align-self: flex-end;
-  background: #0e3830;
-  border-color: rgba(0, 168, 132, 0.38);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 2px;
+  background: #005c4b;
 }
 
 .chat-bubble.is-flagged {
-  border-left: 2px solid #c94a4a;
+  box-shadow: inset 2px 0 0 #d45252, 0 1px 1px rgba(0, 0, 0, 0.28);
 }
 
 .chat-meta {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 3px;
-  font-size: 11.5px;
+  gap: 8px;
+  margin-bottom: 2px;
+  font-size: 11px;
 }
 
 .chat-sender {
@@ -201,9 +386,17 @@
 }
 
 .chat-time {
-  color: var(--text-muted);
-  font-size: 10px;
+  color: rgba(233, 237, 239, 0.6);
+  font-size: 9.5px;
   font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.chat-bubble.is-self .chat-time::after {
+  content: " ✓✓";
+  color: #53bdeb;
+  font-size: 9.5px;
+  letter-spacing: -1px;
 }
 
 /* --- Indikator "sedang mengetik..." --- */
@@ -213,20 +406,18 @@
   align-items: center;
   gap: 6px;
   max-width: 84%;
-  padding: 7px 11px;
-  border-radius: 8px;
-  background: rgba(20, 28, 36, 0.9);
-  border: 1px dashed rgba(232, 224, 210, 0.18);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(32, 44, 51, 0.92);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-muted);
   animation: slowFadeIn 0.16s ease;
 }
 
 .typing-indicator.is-self {
   align-self: flex-end;
-  background: rgba(14, 56, 48, 0.65);
-  border-color: rgba(57, 217, 138, 0.28);
+  background: rgba(0, 92, 75, 0.72);
 }
 
 .typing-dots {
@@ -247,7 +438,75 @@
 .typing-dots i:nth-child(2) { animation-delay: 0.18s; }
 .typing-dots i:nth-child(3) { animation-delay: 0.36s; }
 
-/* --- Scene Opening Iconic (Full Screen Terpisah) --- */
+/* --- Composer Bar Bawah + Home Indicator --- */
+.ios-composer {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #141c23;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+.ios-plus {
+  font-size: 19px;
+  line-height: 1;
+  color: #53bdeb;
+  font-weight: 300;
+}
+
+.ios-input-pill {
+  flex: 1;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #202c33;
+  color: rgba(233, 237, 239, 0.38);
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+}
+
+.ios-mic {
+  width: 10px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.6px solid rgba(233, 237, 239, 0.65);
+  position: relative;
+}
+
+.ios-mic::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 4px;
+  background: rgba(233, 237, 239, 0.65);
+}
+
+.ios-home-indicator {
+  flex-shrink: 0;
+  height: 15px;
+  background: #141c23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ios-home-indicator::after {
+  content: "";
+  width: 108px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+/* --- Scene Opening Iconic (Full Screen, Muncul Dulu Sebelum Chat) --- */
 #screen-opening {
   align-items: center;
   justify-content: center;
@@ -324,18 +583,14 @@
 /* --- Mobile Landscape Pendek (Vivo Y12 dkk, tinggi <= 440px) --- */
 @media (max-height: 440px) {
   #screen-intro {
-    grid-template-columns: minmax(150px, 25%) 1fr;
+    grid-template-columns: minmax(145px, 24%) 1fr;
   }
   .intro-sidebar {
     padding: 8px 10px;
     gap: 8px;
   }
-  .intro-group-title {
-    font-size: 13.5px;
-  }
-  .intro-group-sub {
-    font-size: 11px;
-  }
+  .intro-group-title { font-size: 13.5px; }
+  .intro-group-sub { font-size: 11px; }
   .intro-quota {
     margin-top: 6px;
     font-size: 9.5px;
@@ -350,50 +605,54 @@
   .intro-main {
     padding: 6px 8px;
   }
-  .chat-frame {
+  .iphone-shell {
     width: 100%;
     height: 100%;
-    max-width: none;
-    max-height: none;
-    border-radius: 8px;
+    padding: 6px;
+    border-radius: 24px;
+  }
+  .hw-btn,
+  .ios-statusbar {
+    display: none;
+  }
+  .iphone-screen {
+    border-radius: 19px;
+    border-width: 1.5px;
   }
   .chat-frame-header {
     padding: 5px 9px;
   }
-  .intro-date-bar,
-  .intro-progress {
-    font-size: 9.5px;
+  .wa-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 9px;
   }
+  .wa-group-name { font-size: 12px; }
+  .intro-date-bar,
+  .intro-progress { font-size: 9px; }
   .intro-tool-btn {
-    min-width: 32px;
-    height: 25px;
-    font-size: 10px;
+    min-width: 26px;
+    height: 24px;
+    font-size: 9.5px;
   }
   .intro-messages {
     padding: 8px 10px 10px;
     gap: 7px;
   }
   .chat-bubble {
-    max-width: 90%;
+    max-width: 88%;
     font-size: 13px;
     line-height: 1.4;
     padding: 6px 9px;
   }
-  .chat-meta {
-    font-size: 10.5px;
+  .ios-composer {
+    height: 30px;
+    padding: 3px 10px;
   }
-  .typing-indicator {
-    font-size: 10.5px;
-    padding: 5px 9px;
-  }
-  .opening-inner {
-    gap: 12px;
-  }
-  .opening-lines {
-    min-height: 82px;
-    gap: 8px;
-  }
-  .opening-line {
-    font-size: 20px;
-  }
+  .ios-input-pill { height: 22px; font-size: 10.5px; }
+  .ios-home-indicator { height: 10px; }
+  .ios-home-indicator::after { width: 86px; height: 3px; }
+  .opening-inner { gap: 12px; }
+  .opening-lines { min-height: 82px; gap: 8px; }
+  .opening-line { font-size: 20px; }
 }

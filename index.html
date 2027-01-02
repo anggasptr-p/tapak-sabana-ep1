@@ -50,7 +50,18 @@
     </div>
   </section>
 
-  <!-- Screen 2: Intro Grup Chat (Berframe Responsif) -->
+  <!-- Screen 2: Opening Iconic Quote (Tampil Dulu Sebelum Chat) -->
+  <section id="screen-opening" class="screen" aria-label="Pembukaan">
+    <div class="opening-inner">
+      <div id="opening-eyebrow" class="opening-eyebrow">CH 04 • 142.850 MHz</div>
+      <div id="opening-lines" class="opening-lines" aria-live="polite"></div>
+      <div class="opening-actions">
+        <button id="btn-opening-next" class="btn-primary" type="button">Buka Grup Chat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Intro Grup Chat dalam Frame iPhone -->
   <section id="screen-intro" class="screen" aria-label="Intro Grup Chat">
     <aside class="intro-sidebar">
       <div class="intro-side-info">
@@ -60,48 +71,72 @@
         <span id="intro-quota" class="intro-quota"></span>
       </div>
       <div class="intro-side-actions">
-        <button id="btn-intro-next" class="btn-primary" type="button">Lanjut</button>
+        <button id="btn-intro-next" class="btn-primary" type="button">Mulai Cerita</button>
         <button id="btn-intro-skip" class="btn-ghost" type="button">Skip Chat</button>
       </div>
     </aside>
 
     <main class="intro-main">
-      <div class="chat-frame" role="region" aria-label="Jendela Grup Chat">
-        <div class="chat-frame-header">
-          <div class="chat-frame-title">
-            <div id="intro-date" class="intro-date-bar"></div>
+      <div class="iphone-shell" role="region" aria-label="Jendela Grup Chat iPhone">
+        <!-- Tombol fisik samping -->
+        <span class="hw-btn hw-action" aria-hidden="true"></span>
+        <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+        <span class="hw-btn hw-vol-down" aria-hidden="true"></span>
+        <span class="hw-btn hw-power" aria-hidden="true"></span>
+
+        <div class="iphone-screen">
+          <!-- Status bar iOS + Dynamic Island -->
+          <div class="ios-statusbar" aria-hidden="true">
+            <span class="ios-time">22:41</span>
+            <span class="dynamic-island"></span>
+            <span class="ios-indicators">
+              <span class="ios-signal"><i></i><i></i><i></i><i></i></span>
+              <span class="ios-net">3G</span>
+              <span class="ios-battery"><span></span></span>
+            </span>
           </div>
-          <div class="intro-meta-right">
-            <span id="intro-progress" class="intro-progress">0 / 0</span>
-            <button
-              id="btn-intro-replay"
-              class="intro-tool-btn"
-              type="button"
-              title="Putar ulang pesan dari awal"
-              aria-label="Putar ulang pesan intro"
-            >↻</button>
-            <button
-              id="btn-intro-speed"
-              class="intro-tool-btn"
-              type="button"
-              aria-label="Ubah kecepatan pesan intro"
-            >1x</button>
+
+          <!-- Header ala WhatsApp iOS dark mode -->
+          <div class="chat-frame-header">
+            <div class="chat-frame-title">
+              <span class="wa-back" aria-hidden="true">‹</span>
+              <span class="wa-avatar" aria-hidden="true">TS</span>
+              <div class="wa-heading">
+                <div id="intro-phone-title" class="wa-group-name">Tapak Sabana</div>
+                <div id="intro-date" class="intro-date-bar"></div>
+              </div>
+            </div>
+            <div class="intro-meta-right">
+              <span id="intro-progress" class="intro-progress">0 / 0</span>
+              <button
+                id="btn-intro-replay"
+                class="intro-tool-btn"
+                type="button"
+                title="Putar ulang pesan dari awal"
+                aria-label="Putar ulang pesan intro"
+              >↻</button>
+              <button
+                id="btn-intro-speed"
+                class="intro-tool-btn"
+                type="button"
+                aria-label="Ubah kecepatan pesan intro"
+              >1x</button>
+            </div>
           </div>
+
+          <!-- Area Pesan + Wallpaper Doodle Tipis -->
+          <div id="intro-messages" class="intro-messages scrollable-ui"></div>
+
+          <!-- Composer Bar Dekoratif & Home Indicator -->
+          <div class="ios-composer" aria-hidden="true">
+            <span class="ios-plus">+</span>
+            <span class="ios-input-pill">Pesan</span>
+            <span class="ios-mic"></span>
+          </div>
+          <div class="ios-home-indicator" aria-hidden="true"></div>
         </div>
-        <div id="intro-messages" class="intro-messages scrollable-ui"></div>
       </div>
     </main>
-  </section>
-
-  <!-- Screen 3: Opening Iconic Quote (Terpisah dari Chat) -->
-  <section id="screen-opening" class="screen" aria-label="Pembukaan">
-    <div class="opening-inner">
-      <div id="opening-eyebrow" class="opening-eyebrow">CH 04 • 142.850 MHz</div>
-      <div id="opening-lines" class="opening-lines" aria-live="polite"></div>
-      <div class="opening-actions">
-        <button id="btn-opening-next" class="btn-primary" type="button">Masuk ke Malam H-1</button>
-      </div>
-    </div>
   </section>
 
   <!-- Screen 4: HUD Gameplay -->

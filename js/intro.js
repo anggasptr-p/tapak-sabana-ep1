@@ -296,7 +296,7 @@ export function createOpeningController(options = {}) {
       eyebrowEl.textContent = intro.opening?.eyebrow || intro.channel || 'CH 04 • 142.850 MHz';
     }
     if (nextBtn) {
-      nextBtn.textContent = intro.opening?.cta || 'Masuk ke Malam H-1';
+      nextBtn.textContent = intro.opening?.cta || 'Buka Grup Chat';
       nextBtn.classList.remove('is-ready');
     }
 
