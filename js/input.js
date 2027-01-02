@@ -15,6 +15,7 @@ export function createInputController(options = {}) {
   const holds = { walk: false, lookBack: false };
   const btnPointers = { walk: new Set(), lookBack: new Set() };
 
+  let isBlocked = false;
   let isChoiceOpen = false;
   let flashlightOn = false;
   let dragPeekX = 0; // -1 .. 1
@@ -36,6 +37,16 @@ export function createInputController(options = {}) {
 
   // --- Public state getter yang dibaca js/renderer.js setiap frame ---
   function getState() {
+    if (isBlocked) {
+      return {
+        walk: false,
+        lookBack: false,
+        peekX: 0,
+        flashlight: flashlightOn,
+        isChoiceOpen
+      };
+    }
+
     const kbWalk = keys.has('KeyW') || keys.has('ArrowUp');
     const kbLookBack = keys.has('KeyS') || keys.has('ArrowDown');
     const kbLeft = keys.has('KeyA') || keys.has('ArrowLeft');
@@ -63,8 +74,12 @@ export function createInputController(options = {}) {
     btnPointers.walk.clear();
     btnPointers.lookBack.clear();
     dragPeekX = 0;
+    mousePeekX = 0;
     dragId = null;
-    Object.values(buttons).forEach((el) => el?.classList.remove('is-active'));
+    buttons.walk?.classList.remove('is-active');
+    buttons.lookBack?.classList.remove('is-active');
+    buttons.advance?.classList.remove('is-active');
+    buttons.flashlight?.classList.toggle('is-active', flashlightOn);
   }
 
   // --- Binding Keyboard (PC) ---
@@ -73,10 +88,26 @@ export function createInputController(options = {}) {
   ]);
 
   function onKeyDown(e) {
-    if (e.target.closest('input, textarea, select')) return;
-    if (PREVENT_SCROLL.has(e.code)) e.preventDefault();
+    if (e.target?.closest?.('input, textarea, select')) return;
 
     setInputMode('kb');
+
+    // Tetap aktif saat blocked biar Esc/P, L, dan M bisa tutup modal / toggle mute
+    if (
+      e.code === 'KeyM' ||
+      e.code === 'KeyL' ||
+      e.code === 'Escape' ||
+      e.code === 'KeyP'
+    ) {
+      if (e.repeat) return;
+      if (e.code === 'KeyM') return onMute();
+      if (e.code === 'KeyL') return onLog();
+      return onPause();
+    }
+
+    if (isBlocked) return;
+
+    if (PREVENT_SCROLL.has(e.code)) e.preventDefault();
     keys.add(e.code);
 
     // Abaikan repeat OS buat aksi diskrit (toggle / pilihan)
@@ -84,12 +115,10 @@ export function createInputController(options = {}) {
 
     if (e.code === 'KeyF') {
       flashlightOn = !flashlightOn;
+      buttons.flashlight?.classList.toggle('is-active', flashlightOn);
       onToggleFlashlight(flashlightOn);
       return;
     }
-    if (e.code === 'KeyM') return onMute();
-    if (e.code === 'KeyL') return onLog();
-    if (e.code === 'Escape' || e.code === 'KeyP') return onPause();
 
     if (isChoiceOpen) {
       const m = e.code.match(/^(?:Digit|Numpad)([1-4])$/);
@@ -100,7 +129,7 @@ export function createInputController(options = {}) {
     // Hindari double-trigger kalau fokus lagi nangkring di elemen <button>
     if (
       (e.code === 'Space' || e.code === 'Enter') &&
-      !e.target.closest('button, a')
+      !e.target?.closest?.('button, a')
     ) {
       onAdvance();
     }
@@ -121,6 +150,7 @@ export function createInputController(options = {}) {
     };
 
     el.addEventListener('pointerdown', (e) => {
+      if (isBlocked) return;
       e.preventDefault();
       if (e.pointerType === 'touch') setInputMode('touch');
       el.setPointerCapture?.(e.pointerId);
@@ -142,6 +172,7 @@ export function createInputController(options = {}) {
   bindHoldButton(buttons.lookBack, 'lookBack');
 
   buttons.flashlight?.addEventListener('pointerdown', (e) => {
+    if (isBlocked) return;
     e.preventDefault();
     if (e.pointerType === 'touch') setInputMode('touch');
     flashlightOn = !flashlightOn;
@@ -151,6 +182,7 @@ export function createInputController(options = {}) {
   });
 
   buttons.advance?.addEventListener('pointerdown', (e) => {
+    if (isBlocked) return;
     e.preventDefault();
     if (e.pointerType === 'touch') setInputMode('touch');
     if (!isChoiceOpen) onAdvance();
@@ -159,6 +191,7 @@ export function createInputController(options = {}) {
   // --- Intip Kiri-Kanan via Drag Tengah (Touch) & Parallax Mouse (PC) ---
   if (dragArea) {
     dragArea.addEventListener('pointerdown', (e) => {
+      if (isBlocked) return;
       if (e.pointerType === 'touch') {
         setInputMode('touch');
         dragId = e.pointerId;
@@ -167,6 +200,7 @@ export function createInputController(options = {}) {
     });
 
     dragArea.addEventListener('pointermove', (e) => {
+      if (isBlocked) return;
       if (e.pointerType === 'touch' && e.pointerId === dragId) {
         const dx = e.clientX - dragStartX;
         dragPeekX = Math.max(-1, Math.min(1, dx / 90));
@@ -194,6 +228,10 @@ export function createInputController(options = {}) {
 
   return {
     getState,
+    setBlocked(val) {
+      isBlocked = Boolean(val);
+      if (isBlocked) resetAll();
+    },
     setChoiceOpen(val) {
       isChoiceOpen = Boolean(val);
       if (isChoiceOpen) resetAll();
