@@ -1,5 +1,18 @@
-// js/intro.js — Controller Intro Grup Chat + Scene Opening Iconic
+// js/intro.js — Controller Intro Grup Chat + Scene Opening Typewriter
 const SPEEDS = [1, 2.5];
+const DELAY_MIN_MS = 250;
+const DELAY_MAX_MS = 3000;
+const TYPING_MIN_MS = 350;
+const TYPING_MAX_MS = 3500;
+
+const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
+
+// Fallback otomatis kalau delayMs / typingMs tidak ditulis di story.json
+const calcFallbackDelay = (prevText = '') =>
+  clamp(Math.round(680 + Array.from(String(prevText)).length * 7.5), 800, 1500);
+
+const calcFallbackTyping = (text = '') =>
+  clamp(Math.round(520 + Array.from(String(text)).length * 10), 800, 1800);
 
 export function createIntroController(options = {}) {
   const {
@@ -142,13 +155,16 @@ export function createIntroController(options = {}) {
     if (phase === 'gap') {
       phase = 'typing';
       showTyping(msg);
-      const rawTyping = typeof msg.typingMs === 'number' ? msg.typingMs : 650;
-      const clampedTyping = Math.min(Math.max(rawTyping, 280), 1600);
-      scheduleStep(clampedTyping);
+      const typingMs =
+        typeof msg.typingMs === 'number'
+          ? clamp(msg.typingMs, TYPING_MIN_MS, TYPING_MAX_MS)
+          : calcFallbackTyping(msg.text);
+      scheduleStep(typingMs);
       return;
     }
 
     if (phase === 'typing') {
+      const prevText = msg.text || '';
       removeTyping();
       appendMessage(msg);
       index += 1;
@@ -162,9 +178,11 @@ export function createIntroController(options = {}) {
 
       phase = 'gap';
       const nextMsg = messages[index];
-      const rawDelay = typeof nextMsg.delayMs === 'number' ? nextMsg.delayMs : 280;
-      const clampedDelay = Math.min(Math.max(rawDelay, 140), 900);
-      scheduleStep(clampedDelay);
+      const delayMs =
+        typeof nextMsg.delayMs === 'number'
+          ? clamp(nextMsg.delayMs, DELAY_MIN_MS, DELAY_MAX_MS)
+          : calcFallbackDelay(prevText);
+      scheduleStep(delayMs);
     }
   }
 
@@ -223,7 +241,11 @@ export function createIntroController(options = {}) {
 
     phase = 'gap';
     syncProgress();
-    scheduleStep(220);
+    const firstDelay =
+      typeof messages[0].delayMs === 'number'
+        ? clamp(messages[0].delayMs, DELAY_MIN_MS, DELAY_MAX_MS)
+        : calcFallbackDelay('');
+    scheduleStep(firstDelay);
   }
 
   function replay() {
@@ -238,13 +260,18 @@ export function createIntroController(options = {}) {
   return { start, replay, stop, toggleSpeed };
 }
 
-// --- Controller Scene Opening Iconic (muncul baris per baris, manual lanjut) ---
+// --- Controller Scene Opening Iconic (efek mesin ketik, manual lanjut) ---
 export function createOpeningController(options = {}) {
   const { eyebrowEl = null, linesEl = null, nextBtn = null } = options;
 
   let timer = null;
   let lineNodes = [];
-  let shownCount = 0;
+  let lines = [];
+  let lineChars = [];
+  let lineIdx = 0;
+  let charIdx = 0;
+  let charMs = 52;
+  let linePauseMs = 720;
   let allRevealed = false;
 
   function clearTimer() {
@@ -254,34 +281,67 @@ export function createOpeningController(options = {}) {
     }
   }
 
+  function clearCursors() {
+    lineNodes.forEach((node) => node.classList.remove('is-typing'));
+  }
+
   function markReady() {
+    clearCursors();
     allRevealed = true;
     nextBtn?.classList.add('is-ready');
   }
 
-  function scheduleNext(delayMs) {
+  function getCharDelay(ch) {
+    if (ch === ',' || ch === ';' || ch === ':') return charMs + 160;
+    if (ch === '.' || ch === '!' || ch === '?' || ch === '…') return charMs + 260;
+    return charMs;
+  }
+
+  function scheduleTick(delayMs) {
     clearTimer();
-    timer = setTimeout(() => {
-      timer = null;
-      if (document.hidden) {
-        scheduleNext(200);
-        return;
-      }
-      if (shownCount < lineNodes.length) {
-        lineNodes[shownCount].classList.add('is-shown');
-        shownCount += 1;
-      }
-      if (shownCount < lineNodes.length) {
-        scheduleNext(1150);
-      } else {
-        markReady();
-      }
-    }, delayMs);
+    timer = setTimeout(tick, delayMs);
+  }
+
+  function tick() {
+    timer = null;
+    if (document.hidden) {
+      scheduleTick(120);
+      return;
+    }
+    if (lineIdx >= lineNodes.length) {
+      markReady();
+      return;
+    }
+
+    const node = lineNodes[lineIdx];
+    const chars = lineChars[lineIdx];
+    if (charIdx === 0) {
+      clearCursors();
+      node.classList.add('is-shown', 'is-typing');
+    }
+
+    charIdx += 1;
+    node.textContent = chars.slice(0, charIdx).join('');
+
+    if (charIdx < chars.length) {
+      scheduleTick(getCharDelay(chars[charIdx - 1]));
+      return;
+    }
+
+    node.classList.remove('is-typing');
+    lineIdx += 1;
+    charIdx = 0;
+
+    if (lineIdx < lineNodes.length) {
+      scheduleTick(linePauseMs);
+    } else {
+      markReady();
+    }
   }
 
   function resolveLines(intro = {}) {
     if (Array.isArray(intro.opening?.lines) && intro.opening.lines.length > 0) {
-      return intro.opening.lines;
+      return intro.opening.lines.map((l) => String(l));
     }
     const raw = String(intro.hook || '').trim();
     if (!raw) {
@@ -292,25 +352,30 @@ export function createOpeningController(options = {}) {
 
   function start(intro = {}) {
     stop();
+    const cfg = intro.opening || {};
+    charMs = typeof cfg.charMs === 'number' ? clamp(cfg.charMs, 25, 140) : 52;
+    linePauseMs = typeof cfg.linePauseMs === 'number' ? clamp(cfg.linePauseMs, 200, 2000) : 720;
+
     if (eyebrowEl) {
-      eyebrowEl.textContent = intro.opening?.eyebrow || intro.channel || 'CH 04 • 142.850 MHz';
+      eyebrowEl.textContent = cfg.eyebrow || intro.channel || 'CH 04 • 142.850 MHz';
     }
     if (nextBtn) {
-      nextBtn.textContent = intro.opening?.cta || 'Buka Grup Chat';
+      nextBtn.textContent = cfg.cta || 'Buka Grup Chat';
       nextBtn.classList.remove('is-ready');
     }
 
-    const lines = resolveLines(intro);
+    lines = resolveLines(intro);
+    lineChars = lines.map((txt) => Array.from(txt));
     lineNodes = [];
-    shownCount = 0;
+    lineIdx = 0;
+    charIdx = 0;
     allRevealed = false;
 
     if (linesEl) {
       linesEl.innerHTML = '';
-      lines.forEach((txt) => {
+      lines.forEach(() => {
         const p = document.createElement('p');
         p.className = 'opening-line';
-        p.textContent = txt;
         linesEl.appendChild(p);
         lineNodes.push(p);
       });
@@ -320,18 +385,24 @@ export function createOpeningController(options = {}) {
       markReady();
       return;
     }
-    scheduleNext(220);
+    scheduleTick(280);
   }
 
   function revealAll() {
     clearTimer();
-    lineNodes.forEach((node) => node.classList.add('is-shown'));
-    shownCount = lineNodes.length;
+    lineNodes.forEach((node, i) => {
+      node.textContent = lines[i] || '';
+      node.classList.add('is-shown');
+      node.classList.remove('is-typing');
+    });
+    lineIdx = lineNodes.length;
+    charIdx = 0;
     markReady();
   }
 
   function stop() {
     clearTimer();
+    clearCursors();
   }
 
   return {
